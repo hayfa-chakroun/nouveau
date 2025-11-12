@@ -1,0 +1,411 @@
+2025-08-25 01:07:39,486 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-08-25 01:07:39,487 - ThreatCollector - INFO - Collecte depuis otx...
+2025-08-25 01:08:04,480 - ThreatCollector - INFO - OTX: 20493 IOCs valides trouvés
+2025-08-25 01:08:04,481 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-08-25 01:08:04,905 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-08-25 01:08:04,906 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-08-25 01:08:05,321 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-08-25 01:08:05,322 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-08-25 01:08:06,120 - ThreatCollector - INFO - Blocklist: 20266 IOCs valides trouvés
+2025-08-25 01:08:06,122 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-08-25 01:08:06,793 - ThreatCollector - INFO - Tor Nodes: 1144 IOCs valides trouvés
+2025-08-25 01:30:37,900 - ThreatCollector - INFO - Sauvegarde réussie - Nouveaux: 39998, Mis à jour: 1906
+2025-08-25 01:30:37,914 - ThreatCollector - INFO - Collecte terminée en 1378.43s - 41904 IOCs traités
+2025-08-29 08:32:38,186 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-08-29 08:32:38,187 - ThreatCollector - INFO - Collecte depuis otx...
+2025-08-29 08:32:45,175 - ThreatCollector - INFO - OTX: 22774 IOCs valides trouvés
+2025-08-29 08:32:45,176 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-08-29 08:32:45,492 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-08-29 08:32:45,493 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-08-29 08:32:45,674 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-08-29 08:32:45,675 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-08-29 08:32:46,376 - ThreatCollector - INFO - Blocklist: 20451 IOCs valides trouvés
+2025-08-29 08:32:46,377 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-08-29 08:32:46,684 - ThreatCollector - INFO - Tor Nodes: 1132 IOCs valides trouvés
+2025-09-02 23:45:29,348 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-02 23:45:29,349 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-02 23:45:45,724 - ThreatCollector - INFO - OTX: 40510 IOCs valides trouvés
+2025-09-02 23:45:45,725 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-02 23:45:46,650 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-02 23:45:46,650 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-02 23:45:47,284 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-02 23:45:47,285 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-02 23:45:49,280 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-02 23:45:49,280 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-02 23:45:56,095 - ThreatCollector - INFO - Blocklist: 21983 IOCs valides trouvés
+2025-09-02 23:45:56,095 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-02 23:45:56,834 - ThreatCollector - INFO - Tor Nodes: 1165 IOCs valides trouvés
+2025-09-02 23:46:02,974 - ThreatCollector - INFO - OTX: 40510 IOCs valides trouvés
+2025-09-02 23:46:02,975 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-02 23:46:03,406 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-02 23:46:03,407 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-02 23:46:03,793 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-02 23:46:03,794 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-02 23:46:04,532 - ThreatCollector - INFO - Blocklist: 21983 IOCs valides trouvés
+2025-09-02 23:46:04,533 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-02 23:46:04,822 - ThreatCollector - INFO - Tor Nodes: 1165 IOCs valides trouvés
+2025-09-03 00:03:49,052 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 00:03:49,052 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 00:04:18,480 - ThreatCollector - INFO - OTX: 56267 IOCs valides trouvés
+2025-09-03 00:04:18,481 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 00:04:21,053 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 00:04:21,054 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 00:04:22,976 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 00:04:22,977 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 00:04:25,735 - ThreatCollector - INFO - Blocklist: 21974 IOCs valides trouvés
+2025-09-03 00:04:25,736 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 00:04:29,391 - ThreatCollector - INFO - Tor Nodes: 1166 IOCs valides trouvés
+2025-09-03 00:05:09,947 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 00:05:09,948 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 00:19:21,548 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 00:19:21,548 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 00:19:39,479 - ThreatCollector - INFO - OTX: 56267 IOCs valides trouvés
+2025-09-03 00:19:39,480 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 00:19:40,079 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 00:19:40,080 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 00:19:40,478 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 00:19:40,478 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 00:19:41,428 - ThreatCollector - INFO - Blocklist: 21989 IOCs valides trouvés
+2025-09-03 00:19:41,428 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 00:19:41,995 - ThreatCollector - INFO - Tor Nodes: 1166 IOCs valides trouvés
+2025-09-03 00:19:43,184 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 00:24:35,896 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 00:24:35,896 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 15:41:06,803 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 15:41:06,804 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 16:03:21,569 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 16:03:21,570 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 16:03:31,517 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 16:03:31,518 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 17:19:04,611 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 17:19:04,612 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 17:19:27,915 - ThreatCollector - INFO - OTX: 55462 IOCs valides trouvés
+2025-09-03 17:19:27,916 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 17:19:28,477 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 17:19:28,479 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 17:19:28,874 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 17:19:28,875 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 17:19:29,877 - ThreatCollector - INFO - Blocklist: 21569 IOCs valides trouvés
+2025-09-03 17:19:29,877 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 17:19:30,297 - ThreatCollector - INFO - Tor Nodes: 1170 IOCs valides trouvés
+2025-09-03 17:19:32,507 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 19:56:04,805 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 19:56:04,806 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 19:56:24,010 - ThreatCollector - INFO - OTX: 55423 IOCs valides trouvés
+2025-09-03 19:56:24,011 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 19:56:26,367 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 19:56:26,369 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 19:56:26,824 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 19:56:26,824 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 19:56:32,349 - ThreatCollector - INFO - Blocklist: 21621 IOCs valides trouvés
+2025-09-03 19:56:32,350 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 19:56:33,027 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:07:41,354 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:07:41,354 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:08:04,355 - ThreatCollector - INFO - OTX: 55386 IOCs valides trouvés
+2025-09-03 20:08:04,357 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:08:04,881 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:08:04,883 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:08:05,771 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 20:08:05,772 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:08:06,806 - ThreatCollector - INFO - Blocklist: 21614 IOCs valides trouvés
+2025-09-03 20:08:06,807 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:08:07,112 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:10:33,334 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:10:33,335 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:10:50,611 - ThreatCollector - INFO - OTX: 55386 IOCs valides trouvés
+2025-09-03 20:10:50,612 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:10:51,965 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:10:51,967 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:10:52,461 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 20:10:52,462 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:10:55,275 - ThreatCollector - INFO - Blocklist: 21614 IOCs valides trouvés
+2025-09-03 20:10:55,276 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:10:55,672 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:22:33,414 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:22:33,414 - ThreatCollector - CRITICAL - ERREUR: 'ThreatCollector' object has no attribute 'run'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 350, in <module>
+    collector.run()
+    ^^^^^^^^^^^^^
+AttributeError: 'ThreatCollector' object has no attribute 'run'
+2025-09-03 20:26:08,455 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:26:08,455 - ThreatCollector - CRITICAL - ERREUR: 'ThreatCollector' object has no attribute 'run'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 350, in <module>
+    collector.run()
+    ^^^^^^^^^^^^^
+AttributeError: 'ThreatCollector' object has no attribute 'run'
+2025-09-03 20:26:12,432 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:26:12,433 - ThreatCollector - CRITICAL - ERREUR: 'ThreatCollector' object has no attribute 'run'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 350, in <module>
+    collector.run()
+    ^^^^^^^^^^^^^
+AttributeError: 'ThreatCollector' object has no attribute 'run'
+2025-09-03 20:29:35,251 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:29:35,251 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:29:54,796 - ThreatCollector - INFO - OTX: 55386 IOCs valides trouvés
+2025-09-03 20:29:54,797 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:29:56,629 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:29:56,631 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:29:57,044 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 20:29:57,045 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:30:12,933 - ThreatCollector - INFO - Blocklist: 21600 IOCs valides trouvés
+2025-09-03 20:30:12,933 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:30:13,273 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:30:40,580 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 20:30:53,916 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:30:53,917 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:31:12,338 - ThreatCollector - INFO - OTX: 55386 IOCs valides trouvés
+2025-09-03 20:31:12,340 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:31:13,636 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:31:13,637 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:31:14,131 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 20:31:14,132 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:31:15,837 - ThreatCollector - INFO - Blocklist: 21600 IOCs valides trouvés
+2025-09-03 20:31:15,839 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:31:16,185 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:32:15,925 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 20:32:54,856 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:32:54,857 - ThreatCollector - CRITICAL - ERREUR: 'ThreatCollector' object has no attribute 'run'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 368, in <module>
+    collector.run()
+    ^^^^^^^^^^^^^
+AttributeError: 'ThreatCollector' object has no attribute 'run'
+2025-09-03 20:33:57,250 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:33:57,251 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:34:15,698 - ThreatCollector - INFO - OTX: 55386 IOCs valides trouvés
+2025-09-03 20:34:15,699 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:34:16,758 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:34:16,760 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:34:17,618 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 20:34:17,618 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:34:18,836 - ThreatCollector - INFO - Blocklist: 21600 IOCs valides trouvés
+2025-09-03 20:34:18,837 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:34:19,488 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvés
+2025-09-03 20:44:13,372 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 20:47:19,533 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-09-03 20:47:19,630 - ThreatCollector - INFO - Collection 'ips' existe avec 61679 documents
+2025-09-03 20:47:19,632 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:47:26,547 - ThreatCollector - INFO - OTX: 15081 IOCs valides trouvÃ©s
+2025-09-03 20:47:26,547 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:47:27,141 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-09-03 20:47:27,142 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:47:27,697 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvÃ©s
+2025-09-03 20:47:27,698 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:47:28,661 - ThreatCollector - INFO - Blocklist: 21587 IOCs valides trouvÃ©s
+2025-09-03 20:47:28,662 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:47:29,497 - ThreatCollector - INFO - Tor Nodes: 1169 IOCs valides trouvÃ©s
+2025-09-03 20:47:29,499 - ThreatCollector - INFO - Total IOCs collectÃ©s: 37838
+2025-09-03 20:47:29,499 - ThreatCollector - INFO - DÃ©but sauvegarde de 37838 IOCs...
+2025-09-03 20:47:39,615 - ThreatCollector - INFO - 1000/37838 documents (2.6%) - 10.1s
+2025-09-03 20:47:56,774 - ThreatCollector - INFO - 2000/37838 documents (5.3%) - 27.3s
+2025-09-03 20:48:15,508 - ThreatCollector - INFO - 3000/37838 documents (7.9%) - 46.0s
+2025-09-03 20:48:36,681 - ThreatCollector - INFO - 4000/37838 documents (10.6%) - 67.2s
+2025-09-03 20:48:58,735 - ThreatCollector - INFO - 5000/37838 documents (13.2%) - 89.2s
+2025-09-03 20:49:22,246 - ThreatCollector - INFO - 6000/37838 documents (15.9%) - 112.7s
+2025-09-03 20:49:43,859 - ThreatCollector - INFO - 7000/37838 documents (18.5%) - 134.4s
+2025-09-03 20:50:07,831 - ThreatCollector - INFO - 8000/37838 documents (21.1%) - 158.3s
+2025-09-03 20:50:31,013 - ThreatCollector - INFO - 9000/37838 documents (23.8%) - 181.5s
+2025-09-03 20:50:57,121 - ThreatCollector - INFO - 10000/37838 documents (26.4%) - 207.6s
+2025-09-03 20:51:22,570 - ThreatCollector - INFO - 11000/37838 documents (29.1%) - 233.1s
+2025-09-03 20:52:13,103 - ThreatCollector - INFO - 12000/37838 documents (31.7%) - 283.6s
+2025-09-03 20:53:17,131 - ThreatCollector - INFO - 13000/37838 documents (34.4%) - 347.6s
+2025-09-03 20:54:09,129 - ThreatCollector - INFO - Collecteur arrÃªtÃ© manuellement
+2025-09-03 20:54:12,327 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-09-03 20:54:12,387 - ThreatCollector - INFO - Collection 'ips' existe avec 61681 documents
+2025-09-03 20:54:12,388 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:54:19,354 - ThreatCollector - INFO - OTX: 15081 IOCs valides trouvÃ©s
+2025-09-03 20:54:19,355 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:54:19,976 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-09-03 20:54:19,978 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 20:54:20,518 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvÃ©s
+2025-09-03 20:54:20,519 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 20:54:25,951 - ThreatCollector - INFO - Blocklist: 21590 IOCs valides trouvÃ©s
+2025-09-03 20:54:25,953 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 20:54:26,277 - ThreatCollector - INFO - Tor Nodes: 1168 IOCs valides trouvÃ©s
+2025-09-03 20:54:26,278 - ThreatCollector - INFO - Total IOCs collectÃ©s: 37840
+2025-09-03 20:54:26,279 - ThreatCollector - INFO - DÃ©but sauvegarde de 37840 IOCs...
+2025-09-03 20:54:37,090 - ThreatCollector - INFO - 1000/37840 documents (2.6%) - 10.8s
+2025-09-03 20:54:52,892 - ThreatCollector - INFO - 2000/37840 documents (5.3%) - 26.6s
+2025-09-03 20:55:11,363 - ThreatCollector - INFO - 3000/37840 documents (7.9%) - 45.1s
+2025-09-03 20:55:31,362 - ThreatCollector - INFO - 4000/37840 documents (10.6%) - 65.1s
+2025-09-03 20:55:53,376 - ThreatCollector - INFO - 5000/37840 documents (13.2%) - 87.1s
+2025-09-03 20:56:16,198 - ThreatCollector - INFO - 6000/37840 documents (15.9%) - 109.9s
+2025-09-03 20:56:38,446 - ThreatCollector - INFO - 7000/37840 documents (18.5%) - 132.2s
+2025-09-03 20:57:03,028 - ThreatCollector - INFO - 8000/37840 documents (21.1%) - 156.7s
+2025-09-03 20:57:27,487 - ThreatCollector - INFO - 9000/37840 documents (23.8%) - 181.2s
+2025-09-03 20:57:54,296 - ThreatCollector - INFO - 10000/37840 documents (26.4%) - 208.0s
+2025-09-03 20:58:22,542 - ThreatCollector - INFO - 11000/37840 documents (29.1%) - 236.3s
+2025-09-03 20:59:20,978 - ThreatCollector - INFO - 12000/37840 documents (31.7%) - 294.7s
+2025-09-03 20:59:35,758 - ThreatCollector - INFO - Collecteur arrÃªtÃ© manuellement
+2025-09-03 20:59:42,132 - ThreatCollector - INFO - Connexion MongoDB établie
+2025-09-03 20:59:42,133 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 20:59:58,153 - ThreatCollector - INFO - OTX: 39810 IOCs valides trouvés
+2025-09-03 20:59:58,154 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 20:59:59,926 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvés
+2025-09-03 20:59:59,927 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 21:00:01,931 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvés
+2025-09-03 21:00:01,932 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 21:00:07,788 - ThreatCollector - INFO - Blocklist: 21590 IOCs valides trouvés
+2025-09-03 21:00:07,789 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 21:00:09,660 - ThreatCollector - INFO - Tor Nodes: 1168 IOCs valides trouvés
+2025-09-03 21:00:50,713 - ThreatCollector - INFO - Collecteur arrêté manuellement
+2025-09-03 21:00:53,864 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-09-03 21:00:53,941 - ThreatCollector - INFO - Collection 'ips' existe avec 61685 documents
+2025-09-03 21:00:53,942 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 21:01:09,350 - ThreatCollector - INFO - OTX: 39810 IOCs valides trouvÃ©s
+2025-09-03 21:01:09,352 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 21:01:10,254 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-09-03 21:01:10,255 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 21:01:11,487 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvÃ©s
+2025-09-03 21:01:11,488 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 21:01:16,001 - ThreatCollector - INFO - Blocklist: 21590 IOCs valides trouvÃ©s
+2025-09-03 21:01:16,002 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 21:01:18,168 - ThreatCollector - INFO - Tor Nodes: 1168 IOCs valides trouvÃ©s
+2025-09-03 21:01:18,169 - ThreatCollector - INFO - Total IOCs collectÃ©s: 62569
+2025-09-03 21:01:18,170 - ThreatCollector - INFO - DÃ©but sauvegarde de 62569 IOCs...
+2025-09-03 21:02:13,397 - ThreatCollector - INFO - 1000/62569 documents (1.6%) - 55.2s
+2025-09-03 21:03:08,271 - ThreatCollector - INFO - 2000/62569 documents (3.2%) - 110.1s
+2025-09-03 21:04:04,006 - ThreatCollector - INFO - 3000/62569 documents (4.8%) - 165.8s
+2025-09-03 21:04:58,104 - ThreatCollector - INFO - 4000/62569 documents (6.4%) - 219.9s
+2025-09-03 21:05:54,177 - ThreatCollector - INFO - 5000/62569 documents (8.0%) - 276.0s
+2025-09-03 21:06:50,353 - ThreatCollector - INFO - 6000/62569 documents (9.6%) - 332.2s
+2025-09-03 21:07:47,239 - ThreatCollector - INFO - 7000/62569 documents (11.2%) - 389.1s
+2025-09-03 21:08:53,109 - ThreatCollector - INFO - 8000/62569 documents (12.8%) - 454.9s
+2025-09-03 21:26:16,732 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-09-03 21:26:16,822 - ThreatCollector - INFO - Collection 'ips' existe avec 62737 documents
+2025-09-03 21:26:16,830 - ThreatCollector - INFO - Collecte depuis otx...
+2025-09-03 21:26:21,329 - ThreatCollector - INFO - OTX: 1131 IOCs valides trouvÃ©s
+2025-09-03 21:26:21,329 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-09-03 21:26:22,322 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-09-03 21:26:22,323 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-09-03 21:26:23,100 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvÃ©s
+2025-09-03 21:26:23,101 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-09-03 21:26:29,804 - ThreatCollector - INFO - Blocklist: 21602 IOCs valides trouvÃ©s
+2025-09-03 21:26:29,805 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-09-03 21:26:31,717 - ThreatCollector - INFO - Tor Nodes: 1168 IOCs valides trouvÃ©s
+2025-09-03 21:26:31,718 - ThreatCollector - INFO - Total IOCs collectÃ©s: 23902
+2025-09-03 21:26:31,718 - ThreatCollector - INFO - DÃ©but sauvegarde de 23902 IOCs...
+2025-09-03 21:26:33,406 - ThreatCollector - INFO - 1000/23902 documents (4.2%) - 1.7s
+2025-09-03 21:26:43,741 - ThreatCollector - INFO - 2000/23902 documents (8.4%) - 12.0s
+2025-09-03 21:26:55,832 - ThreatCollector - INFO - 3000/23902 documents (12.6%) - 24.1s
+2025-09-03 21:27:08,202 - ThreatCollector - INFO - 4000/23902 documents (16.7%) - 36.5s
+2025-09-03 21:27:20,636 - ThreatCollector - INFO - 5000/23902 documents (20.9%) - 48.9s
+2025-09-03 21:27:34,521 - ThreatCollector - INFO - 6000/23902 documents (25.1%) - 62.8s
+2025-09-03 21:27:49,611 - ThreatCollector - INFO - 7000/23902 documents (29.3%) - 77.9s
+2025-09-03 21:28:03,802 - ThreatCollector - INFO - 8000/23902 documents (33.5%) - 92.1s
+2025-09-03 21:28:16,891 - ThreatCollector - INFO - 9000/23902 documents (37.7%) - 105.2s
+2025-09-03 21:28:29,845 - ThreatCollector - INFO - 10000/23902 documents (41.8%) - 118.1s
+2025-09-03 21:28:46,896 - ThreatCollector - INFO - 11000/23902 documents (46.0%) - 135.2s
+2025-09-03 21:29:02,376 - ThreatCollector - INFO - 12000/23902 documents (50.2%) - 150.7s
+2025-09-03 21:29:19,359 - ThreatCollector - INFO - 13000/23902 documents (54.4%) - 167.6s
+2025-09-03 21:29:33,783 - ThreatCollector - INFO - 14000/23902 documents (58.6%) - 182.1s
+2025-09-03 21:29:49,376 - ThreatCollector - INFO - 15000/23902 documents (62.8%) - 197.7s
+2025-09-03 21:30:01,476 - ThreatCollector - INFO - 16000/23902 documents (66.9%) - 209.8s
+2025-09-03 21:30:13,727 - ThreatCollector - INFO - 17000/23902 documents (71.1%) - 222.0s
+2025-09-03 21:30:29,130 - ThreatCollector - INFO - 18000/23902 documents (75.3%) - 237.4s
+2025-09-03 21:30:45,374 - ThreatCollector - INFO - 19000/23902 documents (79.5%) - 253.7s
+2025-09-03 21:31:00,271 - ThreatCollector - INFO - 20000/23902 documents (83.7%) - 268.6s
+2025-09-03 21:31:14,695 - ThreatCollector - INFO - 21000/23902 documents (87.9%) - 283.0s
+2025-09-03 21:31:32,232 - ThreatCollector - INFO - 22000/23902 documents (92.0%) - 300.5s
+2025-09-03 21:31:50,849 - ThreatCollector - INFO - 23000/23902 documents (96.2%) - 319.1s
+2025-09-03 21:32:07,243 - ThreatCollector - INFO - SAUVEGARDE TERMINÃ‰E! SuccÃ¨s: 23902, Erreurs: 0, Temps: 335.5s, Vitesse: 71.2 docs/s
+2025-09-03 21:32:07,268 - ThreatCollector - INFO - Total documents dans la base: 63396
+2025-09-03 21:32:07,298 - ThreatCollector - INFO - COLECTE COMPLÃˆTE! Temps total: 350.5s, IOCs traitÃ©s: 23902, Documents en base: 63396
+2025-10-17 12:39:34,705 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-10-17 12:39:34,742 - ThreatCollector - INFO - Collection 'ips' existe avec 63396 documents
+2025-10-17 12:39:34,761 - ThreatCollector - INFO - Collecte depuis otx...
+2025-10-17 12:40:09,582 - ThreatCollector - INFO - OTX: 288545 IOCs valides trouvÃ©s
+2025-10-17 12:40:09,587 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-10-17 12:40:09,975 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-10-17 12:40:09,981 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-10-17 12:40:10,197 - ThreatCollector - INFO - Feodo: 2 IOCs valides trouvÃ©s
+2025-10-17 12:40:10,200 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-10-17 12:40:10,819 - ThreatCollector - INFO - Blocklist: 22861 IOCs valides trouvÃ©s
+2025-10-17 12:40:10,820 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-10-17 12:40:11,055 - ThreatCollector - INFO - Tor Nodes: 1167 IOCs valides trouvÃ©s
+2025-10-17 12:40:11,056 - ThreatCollector - INFO - Total IOCs collectÃ©s: 312575
+2025-10-17 12:40:11,056 - ThreatCollector - INFO - DÃ©but sauvegarde de 312575 IOCs...
+2025-10-17 12:41:07,930 - ThreatCollector - INFO - 1000/312575 documents (0.3%) - 56.9s
+2025-10-17 12:42:07,434 - ThreatCollector - INFO - 2000/312575 documents (0.6%) - 116.4s
+2025-10-17 12:43:04,685 - ThreatCollector - INFO - 3000/312575 documents (1.0%) - 173.6s
+2025-10-17 12:43:57,554 - ThreatCollector - INFO - 4000/312575 documents (1.3%) - 226.5s
+2025-10-17 12:44:48,652 - ThreatCollector - INFO - 5000/312575 documents (1.6%) - 277.6s
+2025-10-17 12:45:44,353 - ThreatCollector - INFO - 6000/312575 documents (1.9%) - 333.3s
+2025-10-17 12:46:42,838 - ThreatCollector - INFO - 7000/312575 documents (2.2%) - 391.8s
+2025-10-17 12:47:35,980 - ThreatCollector - INFO - 8000/312575 documents (2.6%) - 444.9s
+2025-10-17 12:48:33,228 - ThreatCollector - INFO - 9000/312575 documents (2.9%) - 502.2s
+2025-10-17 12:49:24,671 - ThreatCollector - INFO - 10000/312575 documents (3.2%) - 553.6s
+2025-10-17 12:50:15,291 - ThreatCollector - INFO - 11000/312575 documents (3.5%) - 604.2s
+2025-10-17 12:51:05,017 - ThreatCollector - INFO - 12000/312575 documents (3.8%) - 654.0s
+2025-10-17 12:51:56,974 - ThreatCollector - INFO - 13000/312575 documents (4.2%) - 705.9s
+2025-10-17 12:52:50,275 - ThreatCollector - INFO - 14000/312575 documents (4.5%) - 759.2s
+2025-10-17 12:53:40,552 - ThreatCollector - INFO - 15000/312575 documents (4.8%) - 809.5s
+2025-10-17 12:54:30,377 - ThreatCollector - INFO - 16000/312575 documents (5.1%) - 859.3s
+2025-10-17 12:55:22,887 - ThreatCollector - INFO - 17000/312575 documents (5.4%) - 911.8s
+2025-10-17 12:56:13,020 - ThreatCollector - INFO - 18000/312575 documents (5.8%) - 962.0s
+2025-10-17 12:57:01,321 - ThreatCollector - INFO - 19000/312575 documents (6.1%) - 1010.3s
+2025-10-17 12:57:50,163 - ThreatCollector - INFO - 20000/312575 documents (6.4%) - 1059.1s
+2025-10-17 12:58:39,577 - ThreatCollector - INFO - 21000/312575 documents (6.7%) - 1108.5s
+2025-10-17 12:59:33,236 - ThreatCollector - INFO - 22000/312575 documents (7.0%) - 1162.2s
+2025-10-17 13:00:28,239 - ThreatCollector - INFO - 23000/312575 documents (7.4%) - 1217.2s
+2025-10-17 13:01:24,935 - ThreatCollector - INFO - 24000/312575 documents (7.7%) - 1273.9s
+2025-10-17 13:02:24,797 - ThreatCollector - INFO - 25000/312575 documents (8.0%) - 1333.7s
+2025-10-17 13:03:22,323 - ThreatCollector - INFO - 26000/312575 documents (8.3%) - 1391.3s
+2025-10-17 13:04:19,029 - ThreatCollector - INFO - 27000/312575 documents (8.6%) - 1448.0s
+2025-10-17 13:05:10,916 - ThreatCollector - INFO - 28000/312575 documents (9.0%) - 1499.9s
+2025-10-17 13:05:52,386 - ThreatCollector - INFO - 29000/312575 documents (9.3%) - 1541.3s
+2025-10-17 13:06:23,136 - ThreatCollector - INFO - 30000/312575 documents (9.6%) - 1572.1s
+2025-10-17 13:06:53,683 - ThreatCollector - INFO - 31000/312575 documents (9.9%) - 1602.6s
+2025-10-17 13:07:25,354 - ThreatCollector - INFO - 32000/312575 documents (10.2%) - 1634.3s
+2025-10-17 13:07:54,814 - ThreatCollector - INFO - 33000/312575 documents (10.6%) - 1663.8s
+2025-10-24 14:58:43,831 - ThreatCollector - INFO - Connexion MongoDB rÃ©ussie
+2025-10-24 14:58:43,874 - ThreatCollector - INFO - Collection 'ips' existe avec 63425 documents
+2025-10-24 14:58:43,889 - ThreatCollector - INFO - Collecte depuis otx...
+2025-10-24 14:59:22,167 - ThreatCollector - INFO - OTX: 337841 IOCs valides trouvÃ©s
+2025-10-24 14:59:22,180 - ThreatCollector - INFO - Collecte depuis threatfox...
+2025-10-24 14:59:22,698 - ThreatCollector - INFO - ThreatFox: 0 IOCs valides trouvÃ©s
+2025-10-24 14:59:22,705 - ThreatCollector - INFO - Collecte depuis feodo...
+2025-10-24 14:59:23,157 - ThreatCollector - INFO - Feodo: 1 IOCs valides trouvÃ©s
+2025-10-24 14:59:23,157 - ThreatCollector - INFO - Collecte depuis blocklist...
+2025-10-24 14:59:23,916 - ThreatCollector - INFO - Blocklist: 20571 IOCs valides trouvÃ©s
+2025-10-24 14:59:23,919 - ThreatCollector - INFO - Collecte depuis tor_nodes...
+2025-10-24 14:59:24,293 - ThreatCollector - INFO - Tor Nodes: 1156 IOCs valides trouvÃ©s
+2025-10-24 14:59:24,294 - ThreatCollector - INFO - Total IOCs collectÃ©s: 359569
+2025-10-24 14:59:24,295 - ThreatCollector - INFO - DÃ©but sauvegarde de 359569 IOCs...
+2025-10-24 15:00:19,495 - ThreatCollector - INFO - 1000/359569 documents (0.3%) - 55.2s
+2025-10-24 15:01:07,794 - ThreatCollector - INFO - 2000/359569 documents (0.6%) - 103.5s
+2025-10-24 15:02:00,858 - ThreatCollector - INFO - 3000/359569 documents (0.8%) - 156.6s
+2025-10-24 15:02:52,280 - ThreatCollector - INFO - 4000/359569 documents (1.1%) - 208.0s
+2025-10-24 15:03:48,921 - ThreatCollector - INFO - 5000/359569 documents (1.4%) - 264.6s
+2025-10-24 15:04:44,185 - ThreatCollector - INFO - 6000/359569 documents (1.7%) - 319.9s
+2025-10-24 15:05:33,566 - ThreatCollector - INFO - 7000/359569 documents (1.9%) - 369.3s
+2025-10-24 15:06:27,660 - ThreatCollector - INFO - 8000/359569 documents (2.2%) - 423.4s
+2025-10-24 15:07:20,248 - ThreatCollector - INFO - 9000/359569 documents (2.5%) - 476.0s
+2025-10-24 15:08:13,588 - ThreatCollector - INFO - 10000/359569 documents (2.8%) - 529.3s
+2025-10-24 15:09:05,600 - ThreatCollector - INFO - 11000/359569 documents (3.1%) - 581.3s
+2025-10-24 15:09:43,163 - ThreatCollector - INFO - 12000/359569 documents (3.3%) - 618.9s
+2025-10-24 15:10:07,847 - ThreatCollector - INFO - 13000/359569 documents (3.6%) - 643.6s
+2025-10-24 15:10:32,735 - ThreatCollector - INFO - 14000/359569 documents (3.9%) - 668.4s
+2025-10-24 15:10:57,369 - ThreatCollector - INFO - 15000/359569 documents (4.2%) - 693.1s
+2025-10-24 15:11:22,060 - ThreatCollector - INFO - 16000/359569 documents (4.4%) - 717.8s
+2025-10-24 15:11:47,576 - ThreatCollector - INFO - 17000/359569 documents (4.7%) - 743.3s
+2025-10-24 15:12:11,929 - ThreatCollector - INFO - 18000/359569 documents (5.0%) - 767.6s
+2025-10-24 15:12:36,819 - ThreatCollector - INFO - 19000/359569 documents (5.3%) - 792.5s
+2025-10-24 15:13:02,203 - ThreatCollector - INFO - 20000/359569 documents (5.6%) - 817.9s
+2025-10-24 15:13:26,131 - ThreatCollector - INFO - 21000/359569 documents (5.8%) - 841.8s
+2025-10-24 15:13:48,669 - ThreatCollector - INFO - 22000/359569 documents (6.1%) - 864.4s
+2025-10-24 15:14:11,699 - ThreatCollector - INFO - 23000/359569 documents (6.4%) - 887.4s
+2025-10-24 15:14:36,116 - ThreatCollector - INFO - 24000/359569 documents (6.7%) - 911.8s
+2025-10-24 15:15:00,887 - ThreatCollector - INFO - 25000/359569 documents (7.0%) - 936.6s
+2025-10-24 15:15:26,020 - ThreatCollector - INFO - 26000/359569 documents (7.2%) - 961.7s
+2025-10-24 15:15:53,728 - ThreatCollector - INFO - 27000/359569 documents (7.5%) - 989.4s
+2025-10-24 15:16:20,352 - ThreatCollector - INFO - 28000/359569 documents (7.8%) - 1016.1s
+2025-10-24 15:16:47,155 - ThreatCollector - INFO - 29000/359569 documents (8.1%) - 1042.9s
+2025-10-24 15:17:15,208 - ThreatCollector - INFO - 30000/359569 documents (8.3%) - 1070.9s
+2025-10-24 15:17:38,156 - ThreatCollector - INFO - 31000/359569 documents (8.6%) - 1093.9s
+2025-10-24 15:17:57,630 - ThreatCollector - INFO - 32000/359569 documents (8.9%) - 1113.3s
+2025-10-24 15:18:16,801 - ThreatCollector - INFO - 33000/359569 documents (9.2%) - 1132.5s

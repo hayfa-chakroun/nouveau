@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Threats - Threat Intelligence Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AJOUTER Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+      <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300&family=Tinos&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Tinos', serif;
+}
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 260px;
+  background: #000428; 
+  background: -webkit-linear-gradient(to right, #004e92, #000428); 
+  background: linear-gradient(to right, #004e92, #000428);
+  z-index: 100;
+  transition: all 0.5s ease;
+  -ms-overflow-style: none; 
+  
+}
+.sidebar.close {
+  width: 78px;
+}
+.sidebar .logo-details {
+  height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.sidebar .logo-details i {
+  font-size: 30px;
+  color: #fff;
+  height: 50px;
+  min-width: 78px;
+  text-align: center;
+  line-height: 50px;
+}
+.sidebar .logo-details .logo_name {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s ease;
+  transition-delay: 0.1s;
+}
+
+::-webkit-scrollbar { display: none; }
+.sidebar.close .logo-details .logo_name {
+  transition-delay: 0s;
+  opacity: 0;
+  pointer-events: none;
+}
+.sidebar .nav-links {
+  height: 100%;
+  padding: 0 0 150px 0;
+  overflow: auto;
+}
+.sidebar.close .nav-links {
+  overflow: visible;
+}
+
+        /* Styles additionnels pour l'intégration du nouveau menu */
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        .home-section {
+            position: relative;
+            background: #e4e9f7;
+            -webkit-text-fill-color: #e4e9f7;
+            min-height: 100vh;
+            left: 260px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+        }
+        
+        .home-content {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .home-content .bx-menu,
+        .home-content .text {
+            color: #ffffff;
+            font-size: 35px;
+        }
+        
+        .home-content .bx-menu {
+            margin: 0 15px;
+            cursor: pointer;
+        }
+        
+        .home-content .text {
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 420px) {
+            .sidebar.close .nav-links li .sub-menu {
+                display: none;
+            }
+        }
+        
+        /* Ajustements pour l'intégration avec votre dashboard */
+        .main-content {
+            margin-left: 0;
+            padding: 25px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .dashboard-container {
+            display: block;
+            min-height: 100vh;
+        }
+        
+        /* Cacher l'ancienne sidebar */
+        .dashboard-container > .sidebar:first-child {
+            display: none;
+        }
+        .sidebar .nav-links::-webkit-scrollbar {
+  display: none;
+}
+.sidebar .nav-links li {
+  position: relative;
+  list-style: none;
+  transition: all 0.4s ease;
+}
+.sidebar .nav-links li:hover {
+  background: #1d1b31;
+}
+.sidebar .nav-links li .icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar.close .nav-links li .icon-link {
+  display: block;
+}
+.sidebar .nav-links li i {
+  height: 50px;
+  min-width: 78px;
+  text-align: center;
+  line-height: 50px;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sidebar .nav-links li.showMenu i.arrow {
+  transform: rotate(-180deg);
+}
+.sidebar.close .nav-links i.arrow {
+  display: none;
+}
+.sidebar .nav-links li a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.sidebar .nav-links li a .link_name {
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  transition: all 0.4s ease;
+}
+.sidebar.close .nav-links li a .link_name {
+  opacity: 0;
+  pointer-events: none;
+}
+.sidebar .nav-links li .sub-menu {
+  padding: 6px 6px 14px 80px;
+  margin-top: -10px;
+  background: #1d1b31;
+  display: none;
+}
+.sidebar .nav-links li.showMenu .sub-menu {
+  display: block;
+}
+.sidebar .nav-links li .sub-menu a {
+  color: #fff;
+  font-size: 15px;
+  padding: 5px 0;
+  white-space: nowrap;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+.sidebar .nav-links li .sub-menu a:hover {
+  opacity: 1;
+}
+.sidebar.close .nav-links li .sub-menu {
+  position: absolute;
+  left: 100%;
+  top: -10px;
+  margin-top: 0;
+  padding: 10px 20px;
+  border-radius: 0 6px 6px 0;
+  opacity: 0;
+  display: block;
+  pointer-events: none;
+  transition: 0s;
+}
+.sidebar.close .nav-links li:hover .sub-menu {
+  top: 0;
+  opacity: 1;
+  pointer-events: auto;
+  transition: all 0.4s ease;
+}
+.sidebar .nav-links li .sub-menu .link_name {
+  display: none;
+}
+.sidebar.close .nav-links li .sub-menu .link_name {
+  font-size: 18px;
+  opacity: 1;
+  display: block;
+}
+.sidebar .nav-links li .sub-menu.blank {
+  opacity: 1;
+  pointer-events: auto;
+  padding: 3px 20px 6px 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+.sidebar .nav-links li:hover .sub-menu.blank {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.sidebar .profile-details {
+  position: fixed;
+  bottom: 0;
+  width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1d1b31;
+  padding: 12px 0;
+  transition: all 0.5s ease;
+}
+.sidebar.close .profile-details {
+  background: none;
+}
+.sidebar.close .profile-details {
+  width: 78px;
+}
+.sidebar .profile-details .profile-content {
+  display: flex;
+  align-items: center;
+}
+.sidebar .profile-details img {
+  height: 52px;
+  width: 52px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin: 0 14px 0 12px;
+  background: #1d1b31;
+  transition: all 0.5s ease;
+}
+.sidebar.close .profile-details img {
+  padding: 10px;
+}
+.sidebar .profile-details .profile_name,
+.sidebar .profile-details .job {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sidebar.close .profile-details i,
+.sidebar.close .profile-details .profile_name,
+.sidebar.close .profile-details .job {
+  display: none;
+}
+.sidebar .profile-details .job {
+  font-size: 12px;
+}
+.home-section {
+  position: relative;
+  background: #060538;
+  height: 100vh;
+  left: 260px;
+  width: calc(100% - 260px);
+  transition: all 0.5s ease;
+}
+.sidebar.close ~ .home-section {
+  left: 78px;
+  width: calc(100% - 78px);
+}
+.home-section .home-content {
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+.home-section .home-content .bx-menu,
+.home-section .home-content .text {
+  color: #11101d;
+  font-size: 35px;
+}
+.home-section .home-content .bx-menu {
+  margin: 0 15px;
+  cursor: pointer;
+}
+.home-section .home-content .text {
+  font-size: 26px;
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .sidebar.close .nav-links li .sub-menu {
+    display: none;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Nouveau menu latéral -->
+    <div class="sidebar">
+        <div class="logo-details">
+            <i class='bx bxs-dashboard'></i>
+            <span class="logo_name">Menu</span>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="/">
+                    <i class='bx bx-home'></i>
+                    <span class="link_name">Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="/threats">
+                    <i class='bx bx-bar-chart'></i>
+                    <span class="link_name">Threats</span>
+                </a>
+            </li>
+            <li>
+                <a href="/map">
+                    <i class='bx bx-map'></i>
+                    <span class="link_name">Map</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-cog'></i>
+                    <span class="link_name">Settings</span>
+                </a>
+            </li>
+        </ul>
+        <li>
+    <a href="#" onclick="runAll()">
+        <i class='bx bx-play-circle'></i>
+        <span class="link_name">Start Collecting</span>
+    </a>
+    <ul class="sub-menu blank">
+        <li><a class="link_name" href="#">Start Collecting</a></li>
+    </ul>
+</li>
+        <div class="profile-details">
+            <div class="profile-content">
+                <img src="https://ui-avatars.com/api/?name=Oddo-Bhf&background=667eea&color=fff" alt="profileImg">
+            </div>
+            <div class="name-job">
+                <div class="profile_name">Oddo-Bhf</div>
+                <div class="job">Security Analyst</div>
+            </div>
+            <i class='bx bx-log-out'></i>
+        </div>
+    </div>
+
+    <section class="home-section">
+        <div class="home-content">
+            <i class='bx bx-menu'></i>
+            <span class="text">Threat Intelligence Dashboard</span>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="cardo">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"> • List of Threats</h5>
+                            <div class="d-flex align-items-center">
+                                <select id="source-filter" class="form-select form-select-sm me-2" style="width: 150px;">
+                                    <option value="">All Sources</option>
+                                    <option value="otx">OTX</option>
+                                    <option value="threatfox">ThreatFox</option>
+                                    <option value="feodo">Feodo</option>
+                                    <option value="blocklist">Blocklist</option>
+                                    <option value="tor_nodes">Tor Nodes</option>
+                                </select>
+                                <select id="score-filter" class="form-select form-select-sm me-2" style="width: 150px;">
+                                    <option value="50">Score ≥ 50</option>
+                                    <option value="70">Score ≥ 70</option>
+                                    <option value="85">Score ≥ 85</option>
+                                    <option value="95">Score ≥ 95</option>
+                                    <option value="0">All scores</option>
+                                </select>
+                                <button id="refresh-btn" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-sync-alt"></i> Update
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>IP</th>
+                                            <th>Country</th>
+                                            <th>City</th>
+                                            <th>Type</th>
+                                            <th>Score</th>
+                                            <th>Source</th>
+                                            <th>Reliability</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="threats-table">
+                                        <tr>
+                                            <td colspan="9" class="text-center py-4">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                                <p class="mt-2 mb-0">Loading data...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <nav aria-label="Page navigation" class="mt-3">
+                                <ul class="pagination justify-content-center" id="pagination">
+                                    <li class="page-item" id="prev-page">
+                                        <a class="page-link" href="#" tabindex="-1">
+                                            <i class="fas fa-chevron-left"></i> Previous
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <span class="page-link page-info">Page 1</span>
+                                    </li>
+                                    <li class="page-item" id="next-page">
+                                        <a class="page-link" href="#">
+                                            Next <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal pour les détails d'IP -->
+    <div class="modal fade" id="ipDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">IP Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="ip-details-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+     // JavaScript pour le nouveau menu latéral
+        let arrow = document.querySelectorAll(".arrow");
+        for (var i = 0; i < arrow.length; i++) {
+            arrow[i].addEventListener("click", (e)=>{
+                let arrowParent = e.target.parentElement.parentElement;//selecting main parent of arrow
+                arrowParent.classList.toggle("showMenu");
+            });
+        }
+
+        let sidebar = document.querySelector(".sidebar");
+        let sidebarBtn = document.querySelector(".bx-menu");
+        console.log(sidebarBtn);
+        sidebarBtn.addEventListener("click", ()=>{
+            sidebar.classList.toggle("close");
+        });
+
+let currentPage = 1;
+const perPage = 50;
+let totalPages = 1;
+let totalItems = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadThreats();
+    
+    // Événements
+    document.getElementById('refresh-btn').addEventListener('click', function() {
+        currentPage = 1;
+        loadThreats();
+    });
+    
+    document.getElementById('source-filter').addEventListener('change', function() {
+        currentPage = 1;
+        loadThreats();
+    });
+    
+    document.getElementById('score-filter').addEventListener('change', function() {
+        currentPage = 1;
+        loadThreats();
+    });
+    
+    // Pagination
+    document.getElementById('prev-page').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (currentPage > 1) {
+            currentPage--;
+            loadThreats();
+        }
+    });
+    
+    document.getElementById('next-page').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+            currentPage++;
+            loadThreats();
+        }
+    });
+});
+
+async function loadThreats() {
+    try {
+        const source = document.getElementById('source-filter').value;
+        const minScore = document.getElementById('score-filter').value;
+        
+        // Afficher le loading
+        document.getElementById('threats-table').innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    Loading data...
+                </td>
+            </tr>
+        `;
+        
+        const response = await fetch(`/api/threats?page=${currentPage}&per_page=${perPage}&min_score=${minScore}${source ? '&source=' + source : ''}`);
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.error || `HTTP error ${response.status}`);
+        }
+        
+        // Vérifier le format de réponse
+        if (!data.threats) {
+            throw new Error('Format de réponse invalide de l\'API');
+        }
+        
+        // Mettre à jour les variables globales
+        totalItems = data.total;
+        totalPages = data.total_pages;
+        currentPage = data.page;
+        
+        updateThreatsTable(data.threats);
+        updatePagination(data.total, data.page, data.per_page, data.total_pages);
+        
+    } catch (error) {
+        console.error('Error loading threats:', error);
+        document.getElementById('threats-table').innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-danger">
+                    <i class="fas fa-exclamation-triangle"></i> Error loading data: ${error.message}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function updateThreatsTable(threats) {
+    const tbody = document.getElementById('threats-table');
+    
+    if (!threats || threats.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-muted">
+                    <i class="fas fa-search"></i> No threats found with these filters
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = threats.map(threat => {
+        const geo = threat.metadata?.geo || {};
+        
+        // Gestion correcte des dates depuis MongoDB
+        let formattedDate = 'N/A';
+        try {
+            if (threat.timestamp) {
+                let date;
+                if (threat.timestamp.$date) {
+                    // Format MongoDB BSON date
+                    date = new Date(threat.timestamp.$date);
+                } else {
+                    // Format string ou timestamp
+                    date = new Date(threat.timestamp);
+                }
+                
+                if (!isNaN(date.getTime())) {
+                    formattedDate = date.toLocaleDateString() + " " + date.toLocaleTimeString();
+                }
+            }
+        } catch (e) {
+            console.warn('Date parsing error:', e);
+        }
+
+        return `
+            <tr>
+                <td><code>${threat.ip || 'N/A'}</code></td>
+                <td>${geo.country || 'N/A'}</td>
+                <td>${geo.city || 'N/A'}</td>
+                <td><span class="badge bg-secondary">${threat.type || 'unknown'}</span></td>
+                <td><span class="threat-score score-${getScoreClass(threat.threat_score)}">${threat.threat_score || 0}</span></td>
+                <td><span class="badge bg-info">${threat.source || 'unknown'}</span></td>
+                <td><span class="badge bg-${getReliabilityClass(threat.reliability)}">${threat.reliability || 'unknown'}</span></td>
+                <td>${formattedDate}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" onclick="showIpDetails('${threat.ip}')">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function getScoreClass(score) {
+    if (!score) return 'low';
+    if (score >= 85) return 'high';
+    if (score >= 70) return 'medium';
+    return 'low';
+}
+
+function getReliabilityClass(reliability) {
+    const classes = {
+        'very_high': 'success',
+        'high': 'primary',
+        'medium': 'warning',
+        'low': 'danger'
+    };
+    return classes[reliability] || 'secondary';
+}
+
+function updatePagination(total, current, perPage, totalPages) {
+    const prevPage = document.getElementById('prev-page');
+    const nextPage = document.getElementById('next-page');
+    const pageInfo = document.querySelector('.page-info');
+    
+    // Mettre à jour l'info de la page
+    pageInfo.textContent = `Page ${current} of ${totalPages} (${total} total)`;
+    
+    // Activer/désactiver les boutons
+    prevPage.classList.toggle('disabled', current <= 1);
+    nextPage.classList.toggle('disabled', current >= totalPages);
+    
+    // Afficher ou masquer la pagination
+    const pagination = document.getElementById('pagination');
+    pagination.style.display = totalPages <= 1 ? 'none' : 'flex';
+}
+
+async function showIpDetails(ip) {
+    try {
+        const response = await fetch(`/api/ip/${ip}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error ${response.status}`);
+        }
+        
+        const details = await response.json();
+        const modalContent = document.getElementById('ip-details-content');
+        const geo = details.metadata?.geo || {};
+        
+        modalContent.innerHTML = `
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Basic Information</h6>
+                    <table class="table table-sm">
+                        <tr><th>IP:</th><td><code>${details.ip}</code></td></tr>
+                        <tr><th>Type:</th><td><span class="badge bg-secondary">${details.type || 'N/A'}</span></td></tr>
+                        <tr><th>Score:</th><td><span class="threat-score score-${getScoreClass(details.threat_score)}">${details.threat_score || 0}</span></td></tr>
+                        <tr><th>Source:</th><td><span class="badge bg-info">${details.source || 'N/A'}</span></td></tr>
+                        <tr><th>Reliability:</th><td><span class="badge bg-${getReliabilityClass(details.reliability)}">${details.reliability || 'N/A'}</span></td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h6>Geolocation</h6>
+                    <table class="table table-sm">
+                        <tr><th>Country:</th><td>${geo.country || 'N/A'}</td></tr>
+                        <tr><th>City:</th><td>${geo.city || 'N/A'}</td></tr>
+                        <tr><th>Coordinates:</th><td>${geo.latitude || 'N/A'}, ${geo.longitude || 'N/A'}</td></tr>
+                        <tr><th>Timezone:</th><td>${geo.timezone || 'N/A'}</td></tr>
+                    </table>
+                </div>
+            </div>
+            ${details.metadata?.tags ? `
+            <h6>Tags</h6>
+            <div class="tags-container">
+                ${details.metadata.tags.map(tag => `<span class="badge bg-light text-dark me-1">${tag}</span>`).join('')}
+            </div>
+            ` : ''}
+        `;
+        
+        new bootstrap.Modal(document.getElementById('ipDetailsModal')).show();
+    } catch (error) {
+        console.error('Error loading IP details:', error);
+        alert('Error loading IP details: ' + error.message);
+    }
+}
+
+</script>
+</body>
+</html> 

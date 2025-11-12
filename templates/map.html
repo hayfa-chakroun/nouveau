@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Menaces Card- Threat Intelligence Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;700&family=Tinos&display=swap');
+
+        
+        .home-section {
+            position: relative;
+            background: #0a0a2a;
+            min-height: 100vh;
+            left: 260px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+            overflow-y: auto;
+        }
+        
+        .home-content {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            background: #0f0f35;
+            border-bottom: 1px solid #2a2a5a;
+        }
+        
+        .home-content .bx-menu,
+        .home-content .text {
+            color: #6c5ce7;
+            font-size: 35px;
+        }
+        
+        .home-content .bx-menu {
+            margin: 0 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-content .bx-menu:hover {
+            color: #a29bfe;
+        }
+        
+        .home-content .text {
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(108, 92, 231, 0.5);
+        }
+        
+        .main-content {
+            padding: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .sidebar .nav-links li {
+            position: relative;
+            list-style: none;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li:hover {
+            background: #1d1b4d;
+        }
+        
+        .sidebar .nav-links li .icon-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar.close .nav-links li .icon-link {
+            display: block;
+        }
+        
+        .sidebar .nav-links li i {
+            height: 50px;
+            min-width: 78px;
+            text-align: center;
+            line-height: 50px;
+            color: #a29bfe;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li.showMenu i.arrow {
+            transform: rotate(-180deg);
+        }
+        
+        .sidebar.close .nav-links i.arrow {
+            display: none;
+        }
+        
+        .sidebar .nav-links li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sidebar .nav-links li a .link_name {
+            font-size: 18px;
+            font-weight: 500;
+            color: #a29bfe;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar.close .nav-links li a .link_name {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li .sub-menu {
+            padding: 6px 6px 14px 80px;
+            margin-top: -10px;
+            background: #1d1b4d;
+            display: none;
+        }
+        
+        .sidebar .nav-links li.showMenu .sub-menu {
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu a {
+            color: #a29bfe;
+            font-size: 15px;
+            padding: 5px 0;
+            white-space: nowrap;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu a:hover {
+            opacity: 1;
+            color: #6c5ce7;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu {
+            position: absolute;
+            left: 100%;
+            top: -10px;
+            margin-top: 0;
+            padding: 10px 20px;
+            border-radius: 0 6px 6px 0;
+            opacity: 0;
+            display: block;
+            pointer-events: none;
+            transition: 0s;
+        }
+        
+        .sidebar.close .nav-links li:hover .sub-menu {
+            top: 0;
+            opacity: 1;
+            pointer-events: auto;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu .link_name {
+            display: none;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu .link_name {
+            font-size: 18px;
+            opacity: 1;
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu.blank {
+            opacity: 1;
+            pointer-events: auto;
+            padding: 3px 20px 6px 16px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li:hover .sub-menu.blank {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .sidebar .profile-details {
+            position: fixed;
+            bottom: 0;
+            width: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1d1b4d;
+            padding: 12px 0;
+            transition: all 0.5s ease;
+            border-top: 1px solid #2a2a5a;
+        }
+        
+        .sidebar.close .profile-details {
+            background: none;
+            border-top: none;
+        }
+        
+        .sidebar.close .profile-details {
+            width: 78px;
+        }
+        
+        .sidebar .profile-details .profile-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .profile-details img {
+            height: 52px;
+            width: 52px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 0 14px 0 12px;
+            background: #1d1b4d;
+            transition: all 0.5s ease;
+            border: 2px solid #6c5ce7;
+        }
+        
+        .sidebar.close .profile-details img {
+            padding: 10px;
+        }
+        
+        .sidebar .profile-details .profile_name,
+        .sidebar .profile-details .job {
+            color: #a29bfe;
+            font-size: 18px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .sidebar.close .profile-details i,
+        .sidebar.close .profile-details .profile_name,
+        .sidebar.close .profile-details .job {
+            display: none;
+        }
+        
+        .sidebar .profile-details .job {
+            font-size: 12px;
+            color: #8489f7;
+        }
+        
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        @media (max-width: 420px) {
+            .sidebar.close .nav-links li .sub-menu {
+                display: none;
+            }
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #a29bfe;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(108, 92, 231, 0.2);
+            color: #6c5ce7;
+        }
+
+        /* Styles pour la carte */
+        .card {
+            background: rgba(15, 15, 53, 0.7);
+            border: 1px solid #2a2a5a;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            color: #e0e0ff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header {
+            background: rgba(20, 20, 70, 0.7);
+            border-bottom: 1px solid #3a3a7a;
+            font-weight: 600;
+            color: #6c5ce7;
+            padding: 15px 20px;
+        }
+
+        #world-map {
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f0f35;
+            height: 650px;
+            width: 100%;
+            border: 1px solid #3a3a7a;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 5px;
+            border-radius: 6px;
+            background: rgba(20, 20, 70, 0.5);
+        }
+        
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: inline-block;
+            box-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+        
+        .high-risk { background: linear-gradient(135deg, #ff4757, #ff3838); }
+        .medium-risk { background: linear-gradient(135deg, #ff9f1a, #ffaf40); }
+        .low-risk { background: linear-gradient(135deg, #2ed573, #7bed9f); }
+        
+        .custom-popup {
+            border-radius: 10px;
+            background: rgba(15, 15, 53, 0.95);
+            color: #e0e0ff;
+            border: 1px solid #6c5ce7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .map-popup {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .map-popup strong {
+            color: #6c5ce7;
+            font-weight: 600;
+        }
+        
+        .threat-score {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            background: rgba(15, 15, 53, 0.95);
+            color: #e0e0ff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .leaflet-popup-tip {
+            background: #6c5ce7;
+        }
+        
+        /* Contrôles de la carte */
+        .map-controls {
+            position: absolute;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(15, 15, 53, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #3a3a7a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+        
+        .filter-control {
+            margin-bottom: 15px;
+        }
+        
+        .filter-control label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #a29bfe;
+            font-weight: 500;
+        }
+        
+        .filter-control select {
+            background: #1d1b4d;
+            color: #e0e0ff;
+            border: 1px solid #3a3a7a;
+            border-radius: 6px;
+            padding: 8px 12px;
+            width: 100%;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-control select:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+        }
+        
+        /* Animation des marqueurs */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-marker {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Boutons */
+        .btn-outline-light {
+            border-color: #6c5ce7;
+            color: #6c5ce7;
+            transition: all 0.3s ease;
+            margin: 2px;
+        }
+        
+        .btn-outline-light:hover {
+            background: #6c5ce7;
+            border-color: #6c5ce7;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        /* Chart */
+        #threatDistributionChart {
+            border-radius: 8px;
+            background: rgba(15, 15, 53, 0.5);
+            padding: 10px;
+        }
+        
+        /* Debug panel */
+        .debug-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(15, 15, 53, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #3a3a7a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 350px;
+            font-size: 0.85em;
+            color: #a29bfe;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .debug-panel h6 {
+            color: #6c5ce7;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #3a3a7a;
+            padding-bottom: 5px;
+        }
+        
+        .debug-item {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .debug-value {
+            font-weight: 600;
+            color: #e0e0ff;
+        }
+        
+        /* Loading overlay */
+        #loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stats-badge {
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid #6c5ce7;
+            border-radius: 15px;
+            padding: 3px 8px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        .performance-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(15, 15, 53, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            color: #a29bfe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tinos', serif;
+        }
+        
+        /* Styles d'authentification */
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .auth-body {
+            padding: 30px;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-auth {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+        
+        .btn-auth:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            color: white;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Styles du dashboard */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 260px;
+            background: #000428; 
+            background: -webkit-linear-gradient(to right, #004e92, #000428); 
+            background: linear-gradient(to right, #004e92, #000428);
+            z-index: 100;
+            transition: all 0.5s ease;
+            -ms-overflow-style: none; 
+        }
+        
+        .sidebar.close {
+            width: 78px;
+        }
+        
+        .sidebar .logo-details {
+            height: 60px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .logo-details i {
+            font-size: 30px;
+            color: #fff;
+            height: 50px;
+            min-width: 78px;
+            text-align: center;
+            line-height: 50px;
+        }
+        
+        .sidebar .logo-details .logo_name {
+            font-size: 22px;
+            color: #fff;
+            font-weight: 600;
+            transition: 0.3s ease;
+            transition-delay: 0.1s;
+        }
+
+        ::-webkit-scrollbar { display: none; }
+        
+        .sidebar.close .logo-details .logo_name {
+            transition-delay: 0s;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links {
+            height: 100%;
+            padding: 0 0 150px 0;
+            overflow: auto;
+        }
+        
+        .sidebar.close .nav-links {
+            overflow: visible;
+        }
+
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        .home-section {
+            position: relative;
+            background: #060538;
+            height: 100vh;
+            left: 260px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+            overflow-y: auto;
+        }
+        
+        .home-content {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            background:none;
+            margin-left: 20px;
+        }
+        
+        .home-content .bx-menu,
+        .home-content .text {
+            color: #ffffff;
+            font-size: 35px;
+        }
+        
+        .home-content .bx-menu {
+            margin: 0 15px;
+            cursor: pointer;
+        }
+        
+        .home-content .text {
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            padding: 25px;
+            animation: fadeIn 0.8s ease;
+            margin-left: 20px;
+        }
+        
+        .sidebar .nav-links li {
+            position: relative;
+            list-style: none;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li:hover {
+            background: #1d1b31;
+        }
+        
+        .sidebar .nav-links li .icon-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar.close .nav-links li .icon-link {
+            display: block;
+        }
+        
+        .sidebar .nav-links li i {
+            height: 50px;
+            min-width: 78px;
+            text-align: center;
+            line-height: 50px;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li.showMenu i.arrow {
+            transform: rotate(-180deg);
+        }
+        
+        .sidebar.close .nav-links i.arrow {
+            display: none;
+        }
+        
+        .sidebar .nav-links li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sidebar .nav-links li a .link_name {
+            font-size: 18px;
+            font-weight: 400;
+            color: #fff;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar.close .nav-links li a .link_name {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li .sub-menu {
+            padding: 6px 6px 14px 80px;
+            margin-top: -10px;
+            background: #1d1b31;
+            display: none;
+        }
+        
+        .sidebar .nav-links li.showMenu .sub-menu {
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu a {
+            color: #fff;
+            font-size: 15px;
+            padding: 5px 0;
+            white-space: nowrap;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu a:hover {
+            opacity: 1;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu {
+            position: absolute;
+            left: 100%;
+            top: -10px;
+            margin-top: 0;
+            padding: 10px 20px;
+            border-radius: 0 6px 6px 0;
+            opacity: 0;
+            display: block;
+            pointer-events: none;
+            transition: 0s;
+        }
+        
+        .sidebar.close .nav-links li:hover .sub-menu {
+            top: 0;
+            opacity: 1;
+            pointer-events: auto;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu .link_name {
+            display: none;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu .link_name {
+            font-size: 18px;
+            opacity: 1;
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu.blank {
+            opacity: 1;
+            pointer-events: auto;
+            padding: 3px 20px 6px 16px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li:hover .sub-menu.blank {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .sidebar .profile-details {
+            position: fixed;
+            bottom: 0;
+            width: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1d1b31;
+            padding: 12px 0;
+            transition: all 0.5s ease;
+        }
+        
+        .sidebar.close .profile-details {
+            background: none;
+        }
+        
+        .sidebar.close .profile-details {
+            width: 78px;
+        }
+        
+        .sidebar .profile-details .profile-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .profile-details img {
+            height: 52px;
+            width: 52px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 0 14px 0 12px;
+            background: #1d1b31;
+            transition: all 0.5s ease;
+        }
+        
+        .sidebar.close .profile-details img {
+            padding: 10px;
+        }
+        
+        .sidebar .profile-details .profile_name,
+        .sidebar .profile-details .job {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .sidebar.close .profile-details i,
+        .sidebar.close .profile-details .profile_name,
+        .sidebar.close .profile-details .job {
+            display: none;
+        }
+        
+        .sidebar .profile-details .job {
+            font-size: 12px;
+        }
+        
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        @media (max-width: 420px) {
+            .sidebar.close .nav-links li .sub-menu {
+                display: none;
+            }
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    
+    </style>
+</head>
+<body>
+    <!-- Dashboard -->
+    <div id="dashboard-container">
+        <!-- Menu latéral -->
+        <div class="sidebar close">
+            <div class="logo-details">
+                <i class='bx bxs-dashboard'></i>
+                <span class="logo_name">Menu</span>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="/">
+                        <i class='bx bx-home'></i>
+                        <span class="link_name">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/threats">
+                        <i class='bx bx-bar-chart'></i>
+                        <span class="link_name">Threats</span>
+                    </a>
+                    <ul class="sub-menu blank">
+                        <li><a class="link_name" href="/threats">Threats</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/map">
+                        <i class='bx bx-map'></i>
+                        <span class="link_name">Settings</span>
+                    </a>
+                    <ul class="sub-menu blank">
+                        <li><a class="link_name" href="/map">Settings</a></li>
+                    </ul>
+                </li>
+                <li>
+    <a href="#" onclick="runAll()">
+        <i class='bx bx-play-circle'></i>
+        <span class="link_name">Start Collecting</span>
+    </a>
+    <ul class="sub-menu blank">
+        <li><a class="link_name" href="#">Start Collecting</a></li>
+    </ul>
+</li>
+               
+                <li>
+                    <div class="profile-details">
+                        <div class="profile-content">
+                            <img src="https://sachinsamal.netlify.app/static/media/sachin-samal.d451ea9b3c53ed984bf7.png" alt="profileImg">
+                        </div>
+                        <div class="name-job">
+                            <div class="profile_name" id="sidebar-username">Analyst</div>
+                            <div class="job">Security</div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class='bx bx-log-out'></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <section class="home-section">
+            <div class="home-content">
+                <i class='bx bx-menu'></i>
+                <span class="text">World Menaces Card</span>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5><i class="fas fa-map-marked-alt"></i>Visualizing Global Threats</h5>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-light me-2" onclick="refreshMap()">
+                                            <i class="fas fa-sync-alt"></i> Refresh
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light me-2" onclick="toggleDebug()">
+                                            <i class="fas fa-bug"></i> Debug
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light me-2" onclick="diagnoseData()">
+                                            <i class="fas fa-stethoscope"></i> Diagnosis
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="exportData()">
+                                            <i class="fas fa-download"></i> Export
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body position-relative">
+                                    <div id="loading-overlay">
+                                        <div class="text-center text-white">
+                                            <div class="spinner-border mb-3" style="width: 3rem; height: 3rem;"></div>
+                                            <h5>Loading data...</h5>
+                                            <p id="loading-text">Loading in progress</p>
+                                            <div id="loading-progress" class="mt-3" style="width: 300px; margin: 0 auto;">
+                                                <div class="progress">
+                                                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                                         style="width: 0%"></div>
+                                                </div>
+                                                <small id="progress-text">0%</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="world-map"></div>
+                                    <div class="map-controls">
+                                        <div class="filter-control">
+                                            <label for="risk-filter"><i class="fas fa-filter"></i>Risk filter:</label>
+                                            <select id="risk-filter" onchange="filterByRisk()">
+                                                <option value="all">All risks</option>
+                                                <option value="high">High risk(≥ 85)</option>
+                                                <option value="medium">Medium risk(70-84)</option>
+                                                <option value="low">Low risk (< 70)</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter-control">
+                                            <label for="source-filter"><i class="fas fa-database"></i>Source filter:</label>
+                                            <select id="source-filter" onchange="filterBySource()">
+                                                <option value="all">All sources</option>
+                                                <!-- Les options seront ajoutées dynamiquement -->
+                                            </select>
+                                        </div>
+                                        <div class="filter-control">
+                                            <label for="min-score"><i class="fas fa-sliders-h"></i> Minimum score:</label>
+                                            <select id="min-score" onchange="updateMinScore()">
+                                                <option value="0">All scores</option>
+                                                <option value="30">≥ 30</option>
+                                                <option value="50">≥ 50</option>
+                                                <option value="70">≥ 70</option>
+                                                <option value="85">≥ 85</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter-control">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="cluster-mode" checked onchange="toggleClusterMode()">
+                                                <label class="form-check-label" for="cluster-mode">Clusters</label>
+                                            </div>
+                                        </div>
+                                        <div class="filter-control">
+                                            <button class="btn btn-sm btn-outline-light w-100" onclick="loadAllData()">
+                                                <i class="fas fa-database"></i> Load all data
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="debug-panel" id="debug-panel" style="display: none;">
+                                        <h6><i class="fas fa-bug"></i> Debug Information</h6>
+                                        <div class="debug-item">
+                                            <span>Loaded threats:</span>
+                                            <span class="debug-value" id="debug-threats">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>With geolocation :</span>
+                                            <span class="debug-value" id="debug-geo">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Markers displayed :</span>
+                                            <span class="debug-value" id="debug-markers">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Active filter :</span>
+                                            <span class="debug-value" id="debug-filter">all</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Minimum score:</span>
+                                            <span class="debug-value" id="debug-min-score">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Mode clusters:</span>
+                                            <span class="debug-value" id="debug-cluster">Active</span>
+                                        </div>
+                                        
+                                        <h6 style="margin-top: 15px; border-top: 1px solid #3a3a7a; padding-top: 10px;">
+                                            <i class="fas fa-chart-pie"></i> Distribution
+                                        </h6>
+                                        <div class="debug-item">
+                                            <span>High risk (≥85):</span>
+                                            <span class="debug-value" id="debug-high">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Medium risk (70-84):</span>
+                                            <span class="debug-value" id="debug-medium">0</span>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span>Low risk (<70):</span>
+                                            <span class="debug-value" id="debug-low">0</span>
+                                        </div>
+                                        
+                                        <h6 style="margin-top: 15px; border-top: 1px solid #3a3a7a; padding-top: 10px;">
+                                            <i class="fas fa-database"></i>By Source
+                                        </h6>
+                                        <div id="debug-sources">
+                                            <!-- Rempli dynamiquement -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle"></i>Legend of Threats</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="legend-item">
+                                        <span class="legend-color high-risk"></span>
+                                        <span>High Rik (≥ 85)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color medium-risk"></span>
+                                        <span>Medium risk (70-84)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color low-risk"></span>
+                                        <span>Low risk (< 70)</span>
+                                    </div>
+                                    <div class="mt-3 p-2" style="background: rgba(20, 20, 70, 0.3); border-radius: 8px;">
+                                        <small class="text-muted">
+                                            <i class="fas fa-info-circle"></i> 
+Clusters group together threats that are geographically close together
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-pie"></i>Distribution of Threats</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="threats-chart">
+                                        <canvas id="threatDistributionChart" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Variables globales
+        let map;
+        let markers = [];
+        let markerCluster;
+        let allThreats = [];
+        let currentFilter = 'all';
+        let currentSource = 'all';
+        let minScore = 0;
+        let clusterMode = true;
+        let threatChart;
+        let debugMode = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            initMenu();
+            initMap();
+            loadAllData();
+            
+            // Gestion mémoire périodique
+            setInterval(manageMemory, 30000);
+        });
+
+        // Initialisation du menu
+        function initMenu() {
+            sidebar = document.querySelector(".sidebar");
+            let sidebarBtn = document.querySelector(".bx-menu");
+            
+            if (sidebarBtn) {
+                sidebarBtn.addEventListener("click", () => {
+                    sidebar.classList.toggle("close");
+                });
+            }
+        }
+
+        // Initialisation de la carte
+        function initMap() {
+            map = L.map('world-map', {
+                zoomSnap: 0.25,
+                zoomDelta: 0.5,
+                minZoom: 2,
+                maxBounds: [[-90, -180], [90, 180]],
+                maxBoundsViscosity: 1.0
+            }).setView([20, 0], 2);
+            
+            // Fond de carte sombre
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
+                attribution: '©OpenStreetMap, ©CartoDB',
+                maxZoom: 18
+            }).addTo(map);
+            
+            // Couche de labels
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', {
+                attribution: '©OpenStreetMap, ©CartoDB',
+                maxZoom: 18
+            }).addTo(map);
+
+            // Initialiser les clusters de marqueurs
+            initMarkerCluster();
+        }
+
+        // Initialiser les clusters
+        function initMarkerCluster() {
+            if (markerCluster) {
+                map.removeLayer(markerCluster);
+            }
+            
+            markerCluster = L.markerClusterGroup({
+                chunkedLoading: true,
+                maxClusterRadius: clusterMode ? 40 : 1,
+                spiderfyOnMaxZoom: true,
+                showCoverageOnHover: false,
+                zoomToBoundsOnClick: true,
+                iconCreateFunction: function (cluster) {
+                    const count = cluster.getChildCount();
+                    let riskLevel = 'low';
+                    
+                    cluster.getAllChildMarkers().forEach(marker => {
+                        const risk = marker.options.riskLevel;
+                        if (risk === 'high') riskLevel = 'high';
+                        else if (risk === 'medium' && riskLevel !== 'high') riskLevel = 'medium';
+                    });
+                    
+                    const color = riskLevel === 'high' ? '#ff4757' : 
+                                 riskLevel === 'medium' ? '#ff9f1a' : '#2ed573';
+                    
+                    const size = Math.min(50, 30 + (count / 10));
+                    
+                    return L.divIcon({
+                        html: `<div style="background-color: ${color}; width: ${size}px; height: ${size}px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border: 3px solid white; box-shadow: 0 0 10px ${color};"><div>${count}</div></div>`,
+                        className: 'marker-cluster-custom',
+                        iconSize: L.point(size, size)
+                    });
+                }
+            }).addTo(map);
+        }
+
+        // Fonctions pour gérer l'indicateur de chargement
+        function showLoading(message = "Chargement en cours") {
+            document.getElementById('loading-overlay').style.display = 'flex';
+            document.getElementById('loading-text').textContent = message;
+            updateProgress(0);
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+
+        function updateProgress(percent, message = "") {
+            const progressBar = document.querySelector('.progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = percent + '%';
+                progressBar.setAttribute('aria-valuenow', percent);
+            }
+            
+            if (progressText) {
+                progressText.textContent = percent + '%' + (message ? ' - ' + message : '');
+            }
+        }
+
+        // Mesurer les performances
+        function measurePerformance() {
+            const startTime = performance.now();
+            
+            return {
+                start: function() {
+                    this.startTime = performance.now();
+                    return this;
+                },
+                end: function(message) {
+                    const endTime = performance.now();
+                    const duration = (endTime - this.startTime) / 1000;
+                    console.log(`⏱️ ${message}: ${duration.toFixed(2)}s`);
+                    return duration;
+                }
+            };
+        }
+
+        // Charger TOUTES les données sans limite
+        async function loadAllData() {
+            const perf = measurePerformance().start();
+            try {
+                showLoading(`Chargement de TOUTES les menaces...`);
+                
+                // Utiliser l'API sans limite
+                const threatsResponse = await fetch(`/api/map/all-threats?min_score=${minScore}`);
+                
+                if (threatsResponse.ok) {
+                    const threatsData = await threatsResponse.json();
+                    allThreats = threatsData.threats || [];
+                    
+                    console.log('✅ TOUTES les données chargées:', { 
+                        total: allThreats.length,
+                        avec_geo: allThreats.filter(t => t.metadata?.geo?.latitude && t.metadata?.geo?.longitude).length,
+                        haut_risque: threatsData.high_risk_count || 0,
+                        moyen_risque: threatsData.medium_risk_count || 0,
+                        faible_risque: threatsData.low_risk_count || 0
+                    });
+                    
+                    // Diagnostic des données
+                    diagnoseData();
+                    
+                    updateMap(allThreats);
+                    updateSourcesFilter(allThreats);
+                    updateThreatDistributionChart(allThreats);
+                    updateDebugInfo(allThreats);
+                    
+                } else {
+                    throw new Error('API /map/all-threats non disponible');
+                }
+                
+            } catch (error) {
+                console.error('❌ Erreur chargement complet:', error);
+                // Fallback
+                try {
+                    const response = await fetch(`/api/threats?min_score=${minScore}`);
+                    if (response.ok) {
+                        const data = await response.json();
+                        allThreats = data.threats || [];
+                        
+                        // Diagnostic des données
+                        diagnoseData();
+                        
+                        updateMap(allThreats);
+                        updateSourcesFilter(allThreats);
+                        updateThreatDistributionChart(allThreats);
+                    }
+                } catch (fallbackError) {
+                    console.error('❌ Erreur fallback:', fallbackError);
+                }
+            } finally {
+                hideLoading();
+                perf.end('Chargement complet des données');
+            }
+        }
+
+        // Fonction de diagnostic des données
+        function diagnoseData() {
+            console.log('🔍 DIAGNOSTIC des données:');
+            
+            if (allThreats.length === 0) {
+                console.log('❌ Aucune donnée chargée');
+                return;
+            }
+
+            // 1. Vérifier la distribution des scores
+            const scores = allThreats.map(t => t.threat_score || 50);
+            const minScore = Math.min(...scores);
+            const maxScore = Math.max(...scores);
+            const avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+            
+            console.log('📊 Scores - Min:', minScore, 'Max:', maxScore, 'Moyenne:', avgScore.toFixed(2));
+
+            // 2. Compter par plage de scores
+            const scoreRanges = {
+                '0-49': allThreats.filter(t => (t.threat_score || 0) < 50).length,
+                '50-69': allThreats.filter(t => (t.threat_score || 0) >= 50 && (t.threat_score || 0) < 70).length,
+                '70-84': allThreats.filter(t => (t.threat_score || 0) >= 70 && (t.threat_score || 0) < 85).length,
+                '85-94': allThreats.filter(t => (t.threat_score || 0) >= 85 && (t.threat_score || 0) < 95).length,
+                '95-100': allThreats.filter(t => (t.threat_score || 0) >= 95).length
+            };
+            
+            console.log('📈 Répartition par plage:', scoreRanges);
+
+            // 3. Vérifier les menaces à haut risque spécifiquement
+            const highRiskThreats = allThreats.filter(t => (t.threat_score || 0) >= 85);
+            console.log('🚨 Menaces haut risque (≥85):', highRiskThreats.length);
+            
+            if (highRiskThreats.length > 0) {
+                console.log('🔍 Exemples de menaces haut risque:');
+                highRiskThreats.slice(0, 5).forEach((threat, i) => {
+                    console.log(`   ${i+1}. IP: ${threat.ip}, Score: ${threat.threat_score}, Source: ${threat.source}, Geo: ${threat.metadata?.geo ? 'Oui' : 'Non'}`);
+                });
+            } else {
+                console.log('⚠️ AUCUNE menace haut risque trouvée!');
+            }
+
+            // 4. Vérifier la géolocalisation des menaces haut risque
+            const highRiskWithGeo = highRiskThreats.filter(t => t.metadata?.geo?.latitude && t.metadata?.geo?.longitude);
+            console.log('📍 Haut risque avec géolocalisation:', highRiskWithGeo.length);
+        }
+
+        // Mise à jour de la carte avec les données
+        function updateMap(threats) {
+            console.log('🗺️ Mise à jour carte avec', threats.length, 'menaces');
+            
+            // Debug des scores initiaux
+            const initialScores = threats.map(t => t.threat_score || 50);
+            if (initialScores.length > 0) {
+                console.log('🎯 Scores initiaux:', `${Math.min(...initialScores)}-${Math.max(...initialScores)}`);
+            }
+            
+            // Clear existing markers
+            clearMarkers();
+            
+            // Filtrer les menaces selon les filtres actuels
+            let filteredThreats = filterThreats(threats, currentFilter);
+            
+            if (currentSource !== 'all') {
+                const beforeFilter = filteredThreats.length;
+                filteredThreats = filteredThreats.filter(threat => filterBySourceLogic(threat, currentSource));
+                console.log(`🔍 Filtrage source ${currentSource}: ${beforeFilter} -> ${filteredThreats.length}`);
+            }
+            
+            console.log(`📍 Affichage de ${filteredThreats.length} menaces après filtrage`);
+            
+            // Compter par niveau de risque pour le debug
+            const riskCounts = {
+                high: filteredThreats.filter(t => (t.threat_score || 0) >= 85).length,
+                medium: filteredThreats.filter(t => (t.threat_score || 0) >= 70 && (t.threat_score || 0) < 85).length,
+                low: filteredThreats.filter(t => (t.threat_score || 0) < 70).length
+            };
+            console.log('📊 Répartition risques:', riskCounts);
+            
+            // Optimiser seulement si vraiment nécessaire
+            const displayThreats = optimizeForLargeDataset(filteredThreats);
+            
+            // Ajouter les marqueurs
+            addMarkersToMap(displayThreats);
+            
+            // Mettre à jour les informations de debug
+            updateDebugInfo(threats);
+            
+            // Ajuster la vue de la carte
+            if (markers.length > 0) {
+                const group = new L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.1));
+            } else {
+                console.log('⚠️ Aucun marqueur à afficher!');
+                // Réinitialiser la vue par défaut
+                map.setView([20, 0], 2);
+            }
+        }
+
+        // Optimisation pour les très grands datasets
+        function optimizeForLargeDataset(threats) {
+            // Pour les TRÈS grands datasets (>50,000), on peut faire un échantillonnage intelligent
+            if (threats.length > 50000) {
+                console.log(`📊 Dataset très large (${threats.length}), optimisation en cours...`);
+                
+                const sampledThreats = [];
+                const highRisk = threats.filter(t => (t.threat_score || 0) >= 85);
+                const mediumRisk = threats.filter(t => (t.threat_score || 0) >= 70 && (t.threat_score || 0) < 85);
+                const lowRisk = threats.filter(t => (t.threat_score || 0) < 70);
+                
+                // Garder TOUS les haut risque
+                sampledThreats.push(...highRisk);
+                
+                // Garder TOUS les moyen risque
+                sampledThreats.push(...mediumRisk);
+                
+                // Échantillonner les faible risque (max 20,000)
+                const maxLowRisk = 20000;
+                if (lowRisk.length > maxLowRisk) {
+                    // Prendre un échantillon aléatoire mais représentatif
+                    const sampleRate = maxLowRisk / lowRisk.length;
+                    lowRisk.forEach(threat => {
+                        if (Math.random() < sampleRate) {
+                            sampledThreats.push(threat);
+                        }
+                    });
+                    console.log(`📉 Faible risque échantillonné: ${lowRisk.length} -> ${sampledThreats.length - highRisk.length - mediumRisk.length}`);
+                } else {
+                    sampledThreats.push(...lowRisk);
+                }
+                
+                console.log(`✅ Dataset optimisé: ${sampledThreats.length} menaces (${highRisk.length} haut risque, ${mediumRisk.length} moyen risque)`);
+                return sampledThreats;
+            }
+            
+            return threats;
+        }
+
+        // Ajouter les marqueurs à la carte
+        function addMarkersToMap(threats) {
+            const perf = measurePerformance().start();
+            let markersAdded = 0;
+            const totalWithGeo = threats.filter(t => t.metadata?.geo?.latitude && t.metadata?.geo?.longitude).length;
+            
+            console.log(`📍 ${totalWithGeo} menaces avec géolocalisation`);
+            
+            threats.forEach((threat) => {
+                const geo = threat.metadata?.geo;
+                if (geo && geo.latitude && geo.longitude) {
+                    try {
+                        const threatScore = threat.threat_score || 50;
+                        const riskLevel = getRiskLevel(threatScore);
+                        const markerColor = getMarkerColor(threatScore);
+                        
+                        const marker = L.circleMarker([geo.latitude, geo.longitude], {
+                            radius: getMarkerSize(threatScore),
+                            color: markerColor,
+                            fillColor: markerColor,
+                            fillOpacity: 0.7,
+                            weight: 2,
+                            riskLevel: riskLevel,
+                            threatData: threat
+                        });
+
+                        if (riskLevel === 'high') {
+                            marker.addClass('pulse-marker');
+                        }
+
+                        const popupContent = createPopupContent(threat, markerColor);
+                        marker.bindPopup(popupContent, {
+                            maxWidth: 300,
+                            className: 'custom-popup'
+                        });
+
+                        marker.addTo(markerCluster);
+                        markers.push(marker);
+                        markersAdded++;
+
+                    } catch (error) {
+                        console.error('❌ Erreur création marqueur:', error);
+                    }
+                }
+            });
+            
+            console.log(`✅ ${markersAdded} marqueurs ajoutés`);
+            perf.end('Ajout des marqueurs');
+        }
+
+        // Création du contenu popup
+        function createPopupContent(threat, color) {
+            const geo = threat.metadata?.geo || {};
+            return `
+<div class="map-popup">
+    <strong>IP:</strong> ${threat.ip || 'N/A'}<br>
+    <strong>Pays:</strong> ${geo.country || 'N/A'}<br>
+    <strong>Ville:</strong> ${geo.city || 'N/A'}<br>
+    <strong>Score:</strong> <span class="threat-score" style="color: ${color}">${threat.threat_score || 50}</span><br>
+    <strong>Type:</strong> ${threat.type || 'Unknown'}<br>
+    <strong>Source:</strong> ${getSourceDisplayName(threat.source) || 'Unknown'}
+</div>`;
+        }
+
+        // Effacer tous les marqueurs
+        function clearMarkers() {
+            if (markerCluster) {
+                markerCluster.clearLayers();
+            }
+            markers = [];
+        }
+
+        // Gestion de la mémoire
+        function manageMemory() {
+            // Limiter le nombre de marqueurs en mémoire si nécessaire
+            if (markers.length > 100000) {
+                console.log('🧠 Optimisation mémoire: trop de marqueurs');
+                // Garder seulement les marqueurs visibles ou récents
+                markers = markers.slice(-50000);
+            }
+            
+            // Nettoyer périodiquement
+            if (allThreats.length > 100000) {
+                console.log('🧠 Nettoyage mémoire des données');
+                allThreats = allThreats.slice(-50000);
+            }
+        }
+
+        // Déterminer le niveau de risque selon le score
+        function getRiskLevel(score) {
+            if (score >= 85) return 'high';
+            if (score >= 70) return 'medium';
+            return 'low';
+        }
+
+        // Déterminer la couleur du marqueur selon le score
+        function getMarkerColor(score) {
+            if (score >= 85) return '#ff4757';
+            if (score >= 70) return '#ff9f1a';
+            return '#2ed573';
+        }
+
+        // Déterminer la taille du marqueur selon le score
+        function getMarkerSize(score) {
+            if (score >= 90) return 10;
+            if (score >= 80) return 8;
+            if (score >= 70) return 7;
+            if (score >= 60) return 6;
+            if (score >= 50) return 5;
+            return 4;
+        }
+
+        // Filtrer les menaces par niveau de risque
+        function filterThreats(threats, filter) {
+            console.log('🔍 Filtrage avec:', filter);
+            
+            if (filter === 'all') {
+                console.log('📊 Affichage de TOUTES les menaces');
+                return threats;
+            }
+            
+            const filtered = threats.filter(threat => {
+                const score = threat.threat_score || 50;
+                
+                if (filter === 'high') {
+                    return score >= 85;
+                } else if (filter === 'medium') {
+                    return score >= 70 && score < 85;
+                } else if (filter === 'low') {
+                    return score < 70;
+                }
+                return true;
+            });
+            
+            console.log(`📊 Filtrage ${filter}: ${threats.length} -> ${filtered.length} menaces`);
+            
+            // Debug détaillé des scores
+            if (filtered.length > 0) {
+                const scores = filtered.map(t => t.threat_score || 50);
+                console.log(`🎯 Scores ${filter}: ${Math.min(...scores)}-${Math.max(...scores)}`);
+            }
+            
+            return filtered;
+        }
+
+        // Filtrer par niveau de risque
+        function filterByRisk() {
+            currentFilter = document.getElementById('risk-filter').value;
+            updateMap(allThreats);
+        }
+
+        // Fonction helper pour le filtrage par source
+        function filterBySourceLogic(threat, source) {
+            let threatSource = threat.source || 'unknown';
+            threatSource = threatSource.toLowerCase();
+            
+            if (source === 'otx') {
+                return threatSource.includes('otx') || threatSource.includes('alienvault');
+            } else if (source === 'threatfox') {
+                return threatSource.includes('threatfox') || threatSource.includes('abuse');
+            } else if (source === 'feodo') {
+                return threatSource.includes('feodo');
+            } else if (source === 'blocklist') {
+                return threatSource.includes('blocklist');
+            } else if (source === 'tor_nodes') {
+                return threatSource.includes('tor');
+            }
+            
+            return threatSource === source;
+        }
+
+        // Filtrer par source
+        function filterBySource() {
+            const selectedSource = document.getElementById('source-filter').value;
+            currentSource = selectedSource;
+            
+            console.log('🔍 Filtrage par source:', selectedSource);
+            
+            if (selectedSource === 'all') {
+                updateMap(allThreats);
+            } else {
+                const filtered = allThreats.filter(threat => filterBySourceLogic(threat, selectedSource));
+                
+                console.log(`📊 Filtrage source ${selectedSource}: ${filtered.length} menaces`);
+                updateMap(filtered);
+            }
+        }
+
+        // Mettre à jour le score minimum
+        function updateMinScore() {
+            minScore = parseInt(document.getElementById('min-score').value);
+            loadAllData();
+        }
+
+        // Basculer le mode cluster
+        function toggleClusterMode() {
+            clusterMode = document.getElementById('cluster-mode').checked;
+            initMarkerCluster();
+            updateMap(allThreats);
+            document.getElementById('debug-cluster').textContent = clusterMode ? 'Activé' : 'Désactivé';
+        }
+
+        // Fonction pour normaliser le nom de la source pour l'affichage
+        function getSourceDisplayName(source) {
+            if (!source) return 'Inconnue';
+            
+            const sourceMap = {
+                'otx': 'OTX AlienVault',
+                'threatfox': 'ThreatFox',
+                'feodo': 'Feodo Tracker', 
+                'blocklist': 'Blocklist.de',
+                'tor_nodes': 'Tor Nodes'
+            };
+            
+            const sourceLower = source.toLowerCase();
+            if (sourceLower.includes('otx') || sourceLower.includes('alienvault')) return sourceMap.otx;
+            if (sourceLower.includes('threatfox') || sourceLower.includes('abuse')) return sourceMap.threatfox;
+            if (sourceLower.includes('feodo')) return sourceMap.feodo;
+            if (sourceLower.includes('blocklist')) return sourceMap.blocklist;
+            if (sourceLower.includes('tor')) return sourceMap.tor_nodes;
+            
+            return source;
+        }
+
+        // Mettre à jour le filtre des sources
+        function updateSourcesFilter(threats) {
+            const sources = {};
+            
+            threats.forEach(threat => {
+                let source = threat.source || 'unknown';
+                
+                if (source.toLowerCase().includes('otx') || source.toLowerCase().includes('alienvault')) {
+                    source = 'otx';
+                } else if (source.toLowerCase().includes('threatfox') || source.toLowerCase().includes('abuse')) {
+                    source = 'threatfox';
+                } else if (source.toLowerCase().includes('feodo')) {
+                    source = 'feodo';
+                } else if (source.toLowerCase().includes('blocklist')) {
+                    source = 'blocklist';
+                } else if (source.toLowerCase().includes('tor')) {
+                    source = 'tor_nodes';
+                }
+                
+                sources[source] = (sources[source] || 0) + 1;
+            });
+            
+            const allSources = {
+                'otx': 'OTX AlienVault',
+                'threatfox': 'ThreatFox', 
+                'feodo': 'Feodo Tracker',
+                'blocklist': 'Blocklist.de',
+                'tor_nodes': 'Tor Nodes',
+                'unknown': 'Inconnue'
+            };
+            
+            Object.keys(allSources).forEach(source => {
+                if (!sources[source]) sources[source] = 0;
+            });
+            
+            const sourceFilter = document.getElementById('source-filter');
+            sourceFilter.innerHTML = '<option value="all">Toutes les sources</option>';
+            
+            Object.entries(sources)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([source, count]) => {
+                    const option = document.createElement('option');
+                    option.value = source;
+                    const displayName = allSources[source] || source;
+                    option.textContent = `${displayName} (${count})`;
+                    sourceFilter.appendChild(option);
+                });
+        }
+
+        // Mettre à jour le graphique de répartition
+        function updateThreatDistributionChart(threats) {
+            const counts = countThreatsByRisk(threats);
+            const ctx = document.getElementById('threatDistributionChart').getContext('2d');
+            
+            if (threatChart) {
+                threatChart.destroy();
+            }
+            
+            threatChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Haut risque', 'Risque moyen', 'Faible risque'],
+                    datasets: [{
+                        data: [counts.high, counts.medium, counts.low],
+                        backgroundColor: ['#ff4757', '#ff9f1a', '#2ed573'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: 'white',
+                                font: { size: 12 },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+
+        // Compter les menaces par niveau de risque
+        function countThreatsByRisk(threats) {
+            return {
+                high: threats.filter(t => (t.threat_score || 0) >= 85).length,
+                medium: threats.filter(t => (t.threat_score || 0) >= 70 && (t.threat_score || 0) < 85).length,
+                low: threats.filter(t => (t.threat_score || 0) < 70).length
+            };
+        }
+
+        // Mettre à jour les informations de debug
+        function updateDebugInfo(threats) {
+            if (!debugMode) return;
+            
+            const counts = countThreatsByRisk(threats);
+            const withGeo = threats.filter(t => t.metadata?.geo?.latitude && t.metadata?.geo?.longitude).length;
+            
+            // Compter les menaces par source
+            const sourceCounts = {};
+            threats.forEach(threat => {
+                let source = threat.source || 'unknown';
+                
+                if (source.toLowerCase().includes('otx') || source.toLowerCase().includes('alienvault')) {
+                    source = 'otx';
+                } else if (source.toLowerCase().includes('threatfox') || source.toLowerCase().includes('abuse')) {
+                    source = 'threatfox';
+                } else if (source.toLowerCase().includes('feodo')) {
+                    source = 'feodo';
+                } else if (source.toLowerCase().includes('blocklist')) {
+                    source = 'blocklist';
+                } else if (source.toLowerCase().includes('tor')) {
+                    source = 'tor_nodes';
+                }
+                
+                sourceCounts[source] = (sourceCounts[source] || 0) + 1;
+            });
+            
+            // Mettre à jour les valeurs de debug
+            document.getElementById('debug-threats').textContent = threats.length;
+            document.getElementById('debug-geo').textContent = withGeo;
+            document.getElementById('debug-markers').textContent = markers.length;
+            document.getElementById('debug-filter').textContent = currentFilter;
+            document.getElementById('debug-min-score').textContent = minScore;
+            document.getElementById('debug-high').textContent = counts.high;
+            document.getElementById('debug-medium').textContent = counts.medium;
+            document.getElementById('debug-low').textContent = counts.low;
+            
+            // Mettre à jour la liste des sources
+            const sourcesList = document.getElementById('debug-sources');
+            sourcesList.innerHTML = '';
+            
+            Object.entries(sourceCounts)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([source, count]) => {
+                    const sourceItem = document.createElement('div');
+                    sourceItem.className = 'debug-item';
+                    
+                    const sourceName = document.createElement('span');
+                    sourceName.textContent = getSourceDisplayName(source) + ':';
+                    
+                    const sourceValue = document.createElement('span');
+                    sourceValue.className = 'debug-value';
+                    sourceValue.textContent = count;
+                    
+                    sourceItem.appendChild(sourceName);
+                    sourceItem.appendChild(sourceValue);
+                    sourcesList.appendChild(sourceItem);
+                });
+        }
+
+        // Basculer le mode debug
+        function toggleDebug() {
+            debugMode = !debugMode;
+            const debugPanel = document.getElementById('debug-panel');
+            debugPanel.style.display = debugMode ? 'block' : 'none';
+            
+            if (debugMode) {
+                updateDebugInfo(allThreats);
+            }
+        }
+
+        // Exporter les données
+        function exportData() {
+            const dataStr = JSON.stringify(allThreats, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `threats-data-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        // Actualiser la carte
+        function refreshMap() {
+            loadAllData();
+        }
+
+        // Fonction de déconnexion
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout');
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Erreur déconnexion:', error);
+            }
+        }
+        async function runAll() {
+    try {
+        // Afficher un indicateur de chargement
+        const runAllButton = document.querySelector('a[onclick="runAll()"]');
+        const originalContent = runAllButton.innerHTML;
+        runAllButton.innerHTML = '<i class="bx bx-loader bx-spin"></i> Running...';
+        
+        const response = await fetch('/api/run-all', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            alert('✅ ' + data.message);
+        } else {
+            alert('❌ ' + data.error);
+        }
+        
+        // Restaurer le contenu original du bouton
+        runAllButton.innerHTML = originalContent;
+        
+    } catch (error) {
+        console.error('Erreur exécution run_all.py:', error);
+        alert('❌ Erreur lors de l\'exécution: ' + error.message);
+        
+        // Restaurer le contenu original du bouton en cas d'erreur
+        const runAllButton = document.querySelector('a[onclick="runAll()"]');
+        runAllButton.innerHTML = '<i class="bx bx-play-circle"></i> Start Collecting';
+    }
+}
+    </script>
+</body>
+</html>

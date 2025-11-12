@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Intelligence Dashboard</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Box icon CSS -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300&family=Tinos&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tinos', serif;
+        }
+        .run-all-output {
+    height: 400px;
+    overflow-y: auto;
+    font-family: monospace;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    color: black;
+}
+        /* Styles d'authentification */
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .auth-body {
+            padding: 30px;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-auth {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+        
+        .btn-auth:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            color: white;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Styles du dashboard */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 260px;
+            background: #000428; 
+            background: -webkit-linear-gradient(to right, #004e92, #000428); 
+            background: linear-gradient(to right, #004e92, #000428);
+            z-index: 100;
+            transition: all 0.5s ease;
+            -ms-overflow-style: none; 
+        }
+        
+        .sidebar.close {
+            width: 78px;
+        }
+        
+        .sidebar .logo-details {
+            height: 60px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .logo-details i {
+            font-size: 30px;
+            color: #fff;
+            height: 50px;
+            min-width: 78px;
+            text-align: center;
+            line-height: 50px;
+        }
+        
+        .sidebar .logo-details .logo_name {
+            font-size: 22px;
+            color: #fff;
+            font-weight: 600;
+            transition: 0.3s ease;
+            transition-delay: 0.1s;
+        }
+
+        ::-webkit-scrollbar { display: none; }
+        
+        .sidebar.close .logo-details .logo_name {
+            transition-delay: 0s;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links {
+            height: 100%;
+            padding: 0 0 150px 0;
+            overflow: auto;
+        }
+        
+        .sidebar.close .nav-links {
+            overflow: visible;
+        }
+
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        .home-section {
+            position: relative;
+            background: #060538;
+            height: 100vh;
+            left: 260px;
+            width: calc(100% - 260px);
+            transition: all 0.5s ease;
+            overflow-y: auto;
+        }
+        
+        .home-content {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            background:none;
+            margin-left: 20px;
+        }
+        
+        .home-content .bx-menu,
+        .home-content .text {
+            color: #ffffff;
+            font-size: 35px;
+        }
+        
+        .home-content .bx-menu {
+            margin: 0 15px;
+            cursor: pointer;
+        }
+        
+        .home-content .text {
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            padding: 25px;
+            animation: fadeIn 0.8s ease;
+            margin-left: 2px;
+        }
+        
+        .sidebar .nav-links li {
+            position: relative;
+            list-style: none;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li:hover {
+            background: #1d1b31;
+        }
+        
+        .sidebar .nav-links li .icon-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar.close .nav-links li .icon-link {
+            display: block;
+        }
+        
+        .sidebar .nav-links li i {
+            height: 50px;
+            min-width: 78px;
+            text-align: center;
+            line-height: 50px;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li.showMenu i.arrow {
+            transform: rotate(-180deg);
+        }
+        
+        .sidebar.close .nav-links i.arrow {
+            display: none;
+        }
+        
+        .sidebar .nav-links li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sidebar .nav-links li a .link_name {
+            font-size: 18px;
+            font-weight: 400;
+            color: #fff;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar.close .nav-links li a .link_name {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li .sub-menu {
+            padding: 6px 6px 14px 80px;
+            margin-top: -10px;
+            background: #1d1b31;
+            display: none;
+        }
+        
+        .sidebar .nav-links li.showMenu .sub-menu {
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu a {
+            color: #fff;
+            font-size: 15px;
+            padding: 5px 0;
+            white-space: nowrap;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu a:hover {
+            opacity: 1;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu {
+            position: absolute;
+            left: 100%;
+            top: -10px;
+            margin-top: 0;
+            padding: 10px 20px;
+            border-radius: 0 6px 6px 0;
+            opacity: 0;
+            display: block;
+            pointer-events: none;
+            transition: 0s;
+        }
+        
+        .sidebar.close .nav-links li:hover .sub-menu {
+            top: 0;
+            opacity: 1;
+            pointer-events: auto;
+            transition: all 0.4s ease;
+        }
+        
+        .sidebar .nav-links li .sub-menu .link_name {
+            display: none;
+        }
+        
+        .sidebar.close .nav-links li .sub-menu .link_name {
+            font-size: 18px;
+            opacity: 1;
+            display: block;
+        }
+        
+        .sidebar .nav-links li .sub-menu.blank {
+            opacity: 1;
+            pointer-events: auto;
+            padding: 3px 20px 6px 16px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .sidebar .nav-links li:hover .sub-menu.blank {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .sidebar .profile-details {
+            position: fixed;
+            bottom: 0;
+            width: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1d1b31;
+            padding: 12px 0;
+            transition: all 0.5s ease;
+        }
+        
+        .sidebar.close .profile-details {
+            background: none;
+        }
+        
+        .sidebar.close .profile-details {
+            width: 78px;
+        }
+        
+        .sidebar .profile-details .profile-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .profile-details img {
+            height: 52px;
+            width: 52px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 0 14px 0 12px;
+            background: #1d1b31;
+            transition: all 0.5s ease;
+        }
+        
+        .sidebar.close .profile-details img {
+            padding: 10px;
+        }
+        
+        .sidebar .profile-details .profile_name,
+        .sidebar .profile-details .job {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .sidebar.close .profile-details i,
+        .sidebar.close .profile-details .profile_name,
+        .sidebar.close .profile-details .job {
+            display: none;
+        }
+        
+        .sidebar .profile-details .job {
+            font-size: 12px;
+        }
+        
+        .sidebar.close ~ .home-section {
+            left: 78px;
+            width: calc(100% - 78px);
+        }
+        
+        @media (max-width: 420px) {
+            .sidebar.close .nav-links li .sub-menu {
+                display: none;
+            }
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Conteneur d'authentification (caché par défaut) -->
+    <div id="auth-container" class="auth-container" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h3><i class="fas fa-shield-alt me-2"></i>Threat Intelligence</h3>
+                <p class="mb-0">Connectez-vous à votre dashboard</p>
+            </div>
+            
+            <div class="auth-body">
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nom d'utilisateur ou Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-auth w-100 mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                    </button>
+                    
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="remember">
+                        <label class="form-check-label" for="remember">Se souvenir de moi</label>
+                    </div>
+                </form>
+                
+                <div id="error-message" class="alert alert-danger d-none"></div>
+                <div id="success-message" class="alert alert-success d-none"></div>
+            </div>
+            
+            <div class="auth-footer">
+                <p class="mb-0">Nouveau utilisateur ? <a href="/signup/oddo" class="text-decoration-none">Créer un compte</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (caché par défaut) -->
+    <div id="dashboard-container" style="display: none;">
+        <!-- Nouveau menu latéral -->
+        <div class="sidebar close">
+            <div class="logo-details">
+                <i class='bx bxs-dashboard'></i>
+                <span class="logo_name">Menu</span>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="/">
+                        <i class='bx bx-home'></i>
+                        <span class="link_name">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/threats">
+                        <i class='bx bx-bar-chart'></i>
+                        <span class="link_name">Threats</span>
+                    </a>
+                    <ul class="sub-menu blank">
+                        <li><a class="link_name" href="/threats">Threats</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/map">
+                        <i class='bx bx-map'></i>
+                        <span class="link_name">Map</span>
+                    </a>
+                    <ul class="sub-menu blank">
+                        <li><a class="link_name" href="/map">Map</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class='bx bx-cog'></i>
+                        <span class="link_name">Setting</span>
+                    </a>
+                    <ul class="sub-menu blank">
+                        <li><a class="link_name" href="#">Setting</a></li>
+                    </ul>
+                </li>
+<li>
+    <a href="#" onclick="runAllScript()">
+        <i class='bx bx-play-circle'></i>
+        <span class="link_name">Start Collecting</span>
+    </a>
+    <ul class="sub-menu blank">
+        <li><a class="link_name" href="#">Start Collecting</a></li>
+    </ul>
+</li>
+                <li>
+                    <div class="profile-details">
+                        <div class="profile-content">
+                            <img src="https://sachinsamal.netlify.app/static/media/sachin-samal.d451ea9b3c53ed984bf7.png" alt="profileImg">
+                        </div>
+                        <div class="name-job">
+                            <div class="profile_name" id="sidebar-username">Utilisateur</div>
+                            <div class="job">Security Analyst</div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class='bx bx-log-out'></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <section class="home-section">
+            <div class="home-content">
+                <i class='bx bx-menu'></i>
+                <span class="text">Threat Intelligence Dashboard</span>
+            </div>
+            
+            <!-- Contenu principal de votre dashboard -->
+            <div class="main-content">
+                <!-- Stats Cards - EN HAUT SUR UNE SEULE LIGNE -->
+                <div class="row stats-cards-top">
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-threats">0</h3>
+                                <p>Total Menaces</p>
+                                <span id="total-threats-trend" class="stat-trend">+0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-skull"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="high-risk">0</h3>
+                                <p>Haut Risque</p>
+                                <span id="high-risk-trend" class="stat-trend">+0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="countries">0</h3>
+                                <p>Pays Différents</p>
+                                <span id="countries-trend" class="stat-trend">+0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="cardo">
+                            <div class="card-header">
+                                <h5><i class="fas fa-chart-line"></i> Evolution of Threats</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="threat-evolution-chart" style="height: 300px;">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-spinner fa-spin"></i> Chargement des données...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cardo">
+                            <div class="card-header">
+                                <h5><i class="fas fa-bug"></i> Threat Types</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="threat-types-chart" style="height: 300px;">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-spinner fa-spin"></i> Chargement des données...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest Threats -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="cardo">
+                            <div class="card-header">
+                                <h5><i class="fas fa-exclamation-triangle"></i> Latest Threats</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>IP</th>
+                                                <th>Country</th>
+                                                <th>Source</th>
+                                                <th>Date</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-threats">
+                                            <tr>
+                                                <td colspan="9" class="text-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                    Loading data...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal pour les détails d'IP -->
+    <div class="modal fade" id="ipDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">IP Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="ip-details-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+        // Fonctions d'authentification
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/check');
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    // Afficher le dashboard
+                    document.getElementById('auth-container').style.display = 'none';
+                    document.getElementById('dashboard-container').style.display = 'block';
+                    document.getElementById('sidebar-username').textContent = data.user.username;
+                    
+                    // Initialiser le dashboard
+                    initDashboard();
+                } else {
+                    // Afficher le formulaire de login
+                    document.getElementById('auth-container').style.display = 'flex';
+                    document.getElementById('dashboard-container').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Erreur vérification auth:', error);
+                document.getElementById('auth-container').style.display = 'flex';
+                document.getElementById('dashboard-container').style.display = 'none';
+            }
+        }
+
+        async function login(event) {
+            if (event) event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const errorDiv = document.getElementById('error-message');
+            const successDiv = document.getElementById('success-message');
+            
+            errorDiv.classList.add('d-none');
+            successDiv.classList.add('d-none');
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    successDiv.textContent = data.message;
+                    successDiv.classList.remove('d-none');
+                    
+                    // Redirection après succès
+                    setTimeout(() => {
+                        checkAuth();
+                    }, 1000);
+                } else {
+                    errorDiv.textContent = data.error;
+                    errorDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Erreur de connexion';
+                errorDiv.classList.remove('d-none');
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout');
+                checkAuth();
+            } catch (error) {
+                console.error('Erreur déconnexion:', error);
+            }
+        }
+
+        // JavaScript pour le nouveau menu latéral
+        let arrow = document.querySelectorAll(".arrow");
+        for (var i = 0; i < arrow.length; i++) {
+            arrow[i].addEventListener("click", (e)=>{
+                let arrowParent = e.target.parentElement.parentElement;
+                arrowParent.classList.toggle("showMenu");
+            });
+        }
+
+        let sidebar = document.querySelector(".sidebar");
+        let sidebarBtn = document.querySelector(".bx-menu");
+        sidebarBtn.addEventListener("click", ()=>{
+            sidebar.classList.toggle("close");
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Événement de connexion
+            document.getElementById('login-form').addEventListener('submit', login);
+            
+            // Vérifier l'authentification
+            checkAuth();
+        });
+
+        // Le reste de vos fonctions dashboard...
+        // Variables pour stocker les données précédentes
+        let previousStats = {
+            total_threats: 0,
+            high_risk: 0,
+            countries: 0,
+            timestamp: Date.now()
+        };
+
+        // Fonction pour calculer le pourcentage d'évolution
+        function calculatePercentageChange(current, previous) {
+            if (previous === 0) {
+                return current > 0 ? 100 : 0;
+            }
+            const change = ((current - previous) / previous) * 100;
+            return Math.round(change * 10) / 10;
+        }
+
+        function updateTrends(stats) {
+            const currentTotal = stats.total_ips || 0;
+            const currentHighRisk = stats.threat_levels ? 
+                stats.threat_levels.find(l => l._id >= 85)?.count || 0 : 0;
+            const currentCountries = stats.top_countries ? stats.top_countries.length : 0;
+
+            const totalChange = calculatePercentageChange(currentTotal, previousStats.total_threats);
+            const highRiskChange = calculatePercentageChange(currentHighRisk, previousStats.high_risk);
+            const countriesChange = calculatePercentageChange(currentCountries, previousStats.countries);
+
+            updateTrendElement('total-threats-trend', totalChange);
+            updateTrendElement('high-risk-trend', highRiskChange);
+            updateTrendElement('countries-trend', countriesChange);
+
+            previousStats = {
+                total_threats: currentTotal,
+                high_risk: currentHighRisk,
+                countries: currentCountries,
+                timestamp: Date.now()
+            };
+        }
+
+        function updateTrendElement(elementId, percentage) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            const absPercentage = Math.abs(percentage);
+            
+            if (percentage > 0) {
+                element.innerHTML = `+${absPercentage}% <i class="fas fa-arrow-up"></i>`;
+                element.className = 'stat-trend up';
+            } else if (percentage < 0) {
+                element.innerHTML = `-${absPercentage}% <i class="fas fa-arrow-down"></i>`;
+                element.className = 'stat-trend down';
+            } else {
+                element.innerHTML = '0% <i class="fas fa-equals"></i>';
+                element.className = 'stat-trend neutral';
+            }
+        }
+
+        function updateSummaryCards(stats) {
+            const highRisk = stats.threat_levels ? 
+                stats.threat_levels.find(l => l._id >= 85)?.count || 0 : 0;
+            
+            document.getElementById('total-threats').textContent = (stats.total_ips || 0).toLocaleString();
+            document.getElementById('high-risk').textContent = highRisk.toLocaleString();
+            document.getElementById('countries').textContent = (stats.top_countries?.length || 0).toLocaleString();
+
+            updateTrends(stats);
+        }
+        
+        function getScoreClass(score) {
+            if (!score) return 'low';
+            if (score >= 85) return 'high';
+            if (score >= 70) return 'medium';
+            return 'low';
+        }
+
+        function getReliabilityClass(reliability) {
+            const classes = {
+                'very_high': 'success',
+                'high': 'primary',
+                'medium': 'warning',
+                'low': 'danger',
+                'unknown': 'secondary'
+            };
+            return classes[reliability] || 'secondary';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            
+            try {
+                if (typeof dateString === 'object' && dateString.$date) {
+                    dateString = dateString.$date;
+                }
+                
+                const date = new Date(dateString);
+                
+                if (isNaN(date.getTime())) {
+                    if (/^\d+$/.test(dateString)) {
+                        const timestamp = dateString.length === 10 ? parseInt(dateString) * 1000 : parseInt(dateString);
+                        const dateFromTimestamp = new Date(timestamp);
+                        if (!isNaN(dateFromTimestamp.getTime())) {
+                            return dateFromTimestamp.toLocaleDateString();
+                        }
+                    }
+                    return 'N/A';
+                }
+                
+                return date.toLocaleDateString() + " " + date.toLocaleTimeString();
+            } catch (error) {
+                console.error('Erreur format date:', error);
+                return 'N/A';
+            }
+        }
+
+        function viewThreatDetails(ip) {
+            const modalContent = document.getElementById('ip-details-content');
+            modalContent.innerHTML = 
+                `<div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Chargement des détails pour ${ip}...</p>
+                </div>`;
+            
+            const modal = new bootstrap.Modal(document.getElementById('ipDetailsModal'));
+            modal.show();
+            
+            fetch(`/api/ip/${ip}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('HTTP error ' + response.status);
+                    return response.json();
+                })
+                .then(details => {
+                    const geo = details.metadata?.geo || {};
+                    
+                    modalContent.innerHTML = 
+                        `<div class="row">
+                            <div class="col-md-6">
+                                <h6>Informations de base</h6>
+                                <table class="table table-sm">
+                                    <tr><th>IP:</th><td><code>${details.ip || 'N/A'}</code></td></tr>
+                                    <tr><th>Type:</th><td><span class="badge bg-secondary">${details.type || 'N/A'}</span></td></tr>
+                                    <tr><th>Score:</th><td><span class="threat-score score-${getScoreClass(details.threat_score)}">${details.threat_score || 0}</span></td></tr>
+                                    <tr><th>Source:</th><td><span class="badge bg-info">${details.source || 'N/A'}</span></td></tr>
+                                    <tr><th>Fiabilité:</th><td><span class="badge bg-${getReliabilityClass(details.reliability)}">${details.reliability || 'N/A'}</span></td></tr>
+                                    <tr><th>Date:</th><td>${formatDate(details.timestamp)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Géolocalisation</h6>
+                                <table class="table table-sm">
+                                    <tr><th>Pays:</th><td>${geo.country || 'N/A'}</td></tr>
+                                    <tr><th>Ville:</th><td>${geo.city || 'N/A'}</td></tr>
+                                    <tr><th>Coordonnées:</th><td>${geo.latitude || 'N/A'}, ${geo.longitude || 'N/A'}</td></tr>
+                                    <tr><th>Fuseau horaire:</th><td>${geo.timezone || 'N/A'}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        ${details.metadata?.tags && details.metadata.tags.length > 0 ? 
+                        `<h6>Tags</h6>
+                        <div class="tags-container">
+                            ${details.metadata.tags.map(tag => `<span class="badge bg-light text-dark me-1">${tag}</span>`).join('')}
+                        </div>` : ''}`;
+                })
+                .catch(error => {
+                    console.error('Erreur détails IP:', error);
+                    modalContent.innerHTML = 
+                        `<div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Erreur de chargement des détails: ${error.message}
+                        </div>`;
+                });
+        }
+
+        function showError(message) {
+            document.querySelectorAll('.alert').forEach(alert => alert.remove());
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'alert alert-danger alert-dismissible fade show m-3';
+            errorDiv.innerHTML = 
+                `<strong>Erreur!</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            
+            document.querySelector('.main-content').prepend(errorDiv);
+        }
+
+        function initDashboard() {
+            console.log('Dashboard loaded - starting data fetch...');
+            loadDashboardData();
+            setInterval(loadDashboardData, 30000);
+            
+            initDemoCharts();
+        }
+
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+            showError('Une erreur inattendue s\'est produite');
+        });
+
+        // ====================================================================
+        // FONCTIONS POUR L'EXÉCUTION DU SCRIPT "START COLLECTING"
+        // ====================================================================
+        
+        let runAllInterval = null;
+
+        async function runAllScript() {
+            try {
+                showNotification('Démarrage du script run_all.py...', 'info');
+                
+                const response = await fetch('/api/run-all', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.status === 401) {
+                    // Non authentifié
+                    showNotification('Session expirée. Veuillez vous reconnecter.', 'error');
+                    logout();
+                    return;
+                }
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
+                    throw new Error(`Erreur HTTP ${response.status}: ${errorData.message || response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.status === 'started') {
+                    showNotification('Script démarré avec succès', 'success');
+                    openRunAllModal();
+                } else if (data.status === 'already_running') {
+                    showNotification('Le script est déjà en cours d\'exécution', 'warning');
+                    openRunAllModal();
+                } else {
+                    showNotification('Erreur: ' + data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Erreur exécution run_all:', error);
+                showNotification('Erreur: ' + error.message, 'error');
+            }
+        }
+
+        function openRunAllModal() {
+            const modalElement = document.getElementById('runAllModal');
+            if (!modalElement) {
+                showNotification('Modal non trouvée', 'error');
+                return;
+            }
+            
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+            
+            // Commencer à rafraîchir la sortie
+            refreshRunOutput();
+            runAllInterval = setInterval(refreshRunOutput, 2000);
+            
+            // Arrêter le rafraîchissement quand la modal est fermée
+            modalElement.addEventListener('hidden.bs.modal', function () {
+                if (runAllInterval) {
+                    clearInterval(runAllInterval);
+                    runAllInterval = null;
+                }
+            });
+        }
+
+async function refreshRunOutput() {
+    try {
+        const response = await fetch('/api/run-status');
+        
+        if (response.status === 401) {
+            // Non authentifié
+            showNotification('Session expirée. Veuillez vous reconnecter.', 'error');
+            logout();
+            return;
+        }
+        
+        if (!response.ok) {
+            throw new Error(`Erreur HTTP: ${response.status}`);
+        }
+        
+        const status = await response.json();
+        
+        const outputElement = document.getElementById('run-all-output');
+        if (outputElement) {
+            // Nettoyer la sortie des caractères problématiques
+            let cleanedOutput = status.output || 'Aucune sortie pour le moment';
+            
+            // Remplacer les caractères problématiques courants
+            cleanedOutput = cleanedOutput.replace(/[^\x00-\x7F]/g, function(c) {
+                // Garder les caractères français courants
+                const frenchChars = {'é': 'é', 'è': 'è', 'ê': 'ê', 'ë': 'ë', 
+                                   'à': 'à', 'â': 'â', 'ä': 'ä',
+                                   'î': 'î', 'ï': 'ï',
+                                   'ô': 'ô', 'ö': 'ö',
+                                   'ù': 'ù', 'û': 'û', 'ü': 'ü',
+                                   'ç': 'ç', 'œ': 'œ', 'æ': 'æ'};
+                return frenchChars[c] || '?';
+            });
+            
+            outputElement.textContent = cleanedOutput;
+            outputElement.scrollTop = outputElement.scrollHeight;
+        }
+        
+        // Mettre à jour le titre avec l'état
+        const titleElement = document.querySelector('#runAllModal .modal-title');
+        if (titleElement) {
+            if (status.running) {
+                titleElement.innerHTML = 'Exécution de run_all.py <span class="badge bg-success">En cours</span>';
+            } else {
+                titleElement.innerHTML = 'Exécution de run_all.py <span class="badge bg-secondary">Terminé</span>';
+            }
+        }
+    } catch (error) {
+        console.error('Erreur rafraîchissement sortie:', error);
+        const outputElement = document.getElementById('run-all-output');
+        if (outputElement) {
+            outputElement.textContent = 'Erreur de connexion: ' + error.message;
+        }
+    }
+}
+        function showNotification(message, type = 'info') {
+            // Créer une notification toast
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+            toast.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Supprimer automatiquement après 5 secondes
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 5000);
+        }
+    </script>
+
+ <!-- Modal pour l'exécution de run_all.py -->
+<div class="modal fade" id="runAllModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Start Collecting</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="run-all-output" style="height: 400px; overflow-y: auto; font-family: monospace; background: #f8f9fa; padding: 10px; border-radius: 5px; white-space: pre-wrap; color: black;">
+                    Loading output...
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="refreshRunOutput()">Refresh</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

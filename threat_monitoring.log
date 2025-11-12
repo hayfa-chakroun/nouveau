@@ -1,0 +1,888 @@
+2025-08-07 21:56:57,878 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-07 21:56:57,886 - ThreatMonitor - INFO - Collector démarré (PID: 21448)
+2025-08-07 21:56:57,886 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 21:56:57,900 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 8160)
+2025-08-07 21:56:57,900 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 21:56:57,914 - ThreatMonitor - INFO - Dashboard API démarré (PID: 23952)
+2025-08-07 21:57:02,915 - ThreatMonitor - WARNING - Collector s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:57:02,932 - ThreatMonitor - ERROR - ERREUR Collector:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:Collecte depuis otx...
+INFO:ThreatCollector:\u2705 otx: 3 indicateurs
+INFO:ThreatCollector:Collecte depuis threatfox...
+INFO:ThreatCollector:\u2705 threatfox: 0 indicateurs
+INFO:ThreatCollector:Collecte depuis feodo...
+INFO:ThreatCollector:\u2705 feodo: 1 indicateurs
+INFO:ThreatCollector:Collecte depuis blocklist...
+ERROR:ThreatCollector:\u274c Erreur sur blocklist: 'ThreatCollector' object has no attribute 'fetch_blocklist'
+INFO:ThreatCollector:Collecte depuis tor_nodes...
+ERROR:ThreatCollector:\u274c Erreur sur tor_nodes: 'ThreatCollector' object has no attribute 'fetch_tor_nodes'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 152, in <module>
+    collector.run()
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 147, in run
+    self.save_to_db(combined)
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 135, in save_to_db
+    self.ips_col.bulk_write(bulk_ops)
+  File "C:\Users\hayfa\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymongo\_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymongo\synchronous\collection.py", line 788, in bulk_write
+    raise TypeError(f"{request!r} is not a valid request") from None
+TypeError: {'update_one': {'filter': {'ip': '172.96.137.160'}, 'update': {'$setOnInsert': {'ip': '172.96.137.160', 'source': 'otx', 'metadata': {'pulse_info': 'From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira', 'tags': ['rustdesk', 'data exfiltration', 'ransomware', 'credential theft', 'seo poisoning', 'lateral movement', 'akira', 'bumblebee', 'it management tools', 'adaptixc2'], 'malware': []}, 'priority': 2, 'status': 'pending'}}, 'upsert': True}} is not a valid request
+
+2025-08-07 21:57:12,936 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-07 21:57:12,942 - ThreatMonitor - INFO - Collector démarré (PID: 16072)
+2025-08-07 21:57:12,942 - ThreatMonitor - WARNING - GreyNoise Worker s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:57:12,945 - ThreatMonitor - ERROR - ERREUR GreyNoise Worker:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 148, in <module>
+    analyzer = GreyNoiseSingleKey()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 30, in __init__
+    self.results_col = db["greynoise_results"]
+                       ^^
+NameError: name 'db' is not defined. Did you mean: 'self.db'?
+
+2025-08-07 21:57:22,947 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 21:57:22,958 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 2160)
+2025-08-07 21:57:27,960 - ThreatMonitor - WARNING - GreyNoise Worker s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:57:27,963 - ThreatMonitor - ERROR - ERREUR GreyNoise Worker:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:Collecte depuis otx...
+INFO:ThreatCollector:\u2705 otx: 3 indicateurs
+INFO:ThreatCollector:Collecte depuis threatfox...
+INFO:ThreatCollector:\u2705 threatfox: 0 indicateurs
+INFO:ThreatCollector:Collecte depuis feodo...
+INFO:ThreatCollector:\u2705 feodo: 1 indicateurs
+INFO:ThreatCollector:Collecte depuis blocklist...
+ERROR:ThreatCollector:\u274c Erreur sur blocklist: 'ThreatCollector' object has no attribute 'fetch_blocklist'
+INFO:ThreatCollector:Collecte depuis tor_nodes...
+ERROR:ThreatCollector:\u274c Erreur sur tor_nodes: 'ThreatCollector' object has no attribute 'fetch_tor_nodes'
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 152, in <module>
+    collector.run()
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 147, in run
+    self.save_to_db(combined)
+  File "C:\Users\hayfa\Desktop\nouveau\collector.py", line 135, in save_to_db
+    self.ips_col.bulk_write(bulk_ops)
+  File "C:\Users\hayfa\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymongo\_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymongo\synchronous\collection.py", line 788, in bulk_write
+    raise TypeError(f"{request!r} is not a valid request") from None
+TypeError: {'update_one': {'filter': {'ip': '172.96.137.160'}, 'update': {'$setOnInsert': {'ip': '172.96.137.160', 'source': 'otx', 'metadata': {'pulse_info': 'From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira', 'tags': ['rustdesk', 'data exfiltration', 'ransomware', 'credential theft', 'seo poisoning', 'lateral movement', 'akira', 'bumblebee', 'it management tools', 'adaptixc2'], 'malware': []}, 'priority': 2, 'status': 'pending'}}, 'upsert': True}} is not a valid request
+
+2025-08-07 21:57:37,968 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 21:57:37,976 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 20352)
+2025-08-07 21:57:37,977 - ThreatMonitor - WARNING - Dashboard API s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:57:37,980 - ThreatMonitor - ERROR - ERREUR Dashboard API:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 148, in <module>
+    analyzer = GreyNoiseSingleKey()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 30, in __init__
+    self.results_col = db["greynoise_results"]
+                       ^^
+NameError: name 'db' is not defined. Did you mean: 'self.db'?
+
+2025-08-07 21:57:47,982 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 21:57:47,989 - ThreatMonitor - INFO - Dashboard API démarré (PID: 16684)
+2025-08-07 21:57:52,990 - ThreatMonitor - WARNING - GreyNoise Worker s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:57:52,994 - ThreatMonitor - ERROR - ERREUR GreyNoise Worker:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 148, in <module>
+    analyzer = GreyNoiseSingleKey()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 30, in __init__
+    self.results_col = db["greynoise_results"]
+                       ^^
+NameError: name 'db' is not defined. Did you mean: 'self.db'?
+
+2025-08-07 21:58:02,996 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 21:58:03,004 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 13680)
+2025-08-07 21:58:08,006 - ThreatMonitor - WARNING - Dashboard API s'est arrêté (code: 1). Relance dans 10 secondes...
+2025-08-07 21:58:08,009 - ThreatMonitor - ERROR - ERREUR Dashboard API:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 148, in <module>
+    analyzer = GreyNoiseSingleKey()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hayfa\Desktop\nouveau\greynoise_worker.py", line 30, in __init__
+    self.results_col = db["greynoise_results"]
+                       ^^
+NameError: name 'db' is not defined. Did you mean: 'self.db'?
+
+2025-08-07 21:58:18,011 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 21:58:18,016 - ThreatMonitor - INFO - Dashboard API démarré (PID: 23608)
+2025-08-07 22:12:21,691 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-07 22:12:21,694 - ThreatMonitor - INFO - Processus 23952 terminé
+2025-08-07 22:12:21,695 - ThreatMonitor - INFO - Processus 16684 terminé
+2025-08-07 22:12:21,696 - ThreatMonitor - INFO - Processus 23608 terminé
+2025-08-07 22:25:01,832 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-07 22:25:01,839 - ThreatMonitor - INFO - Collector démarré (PID: 23072)
+2025-08-07 22:25:01,839 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 22:25:01,852 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 19012)
+2025-08-07 22:25:01,852 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 22:25:01,860 - ThreatMonitor - INFO - Dashboard API démarré (PID: 24348)
+2025-08-07 22:25:06,861 - ThreatMonitor - WARNING - GreyNoise Worker s'est arrêté (code: 0). Relance dans 10 secondes...
+2025-08-07 22:25:06,865 - ThreatMonitor - ERROR - ERREUR GreyNoise Worker:
+INFO:GreyNoiseWorker:Aucune IP à traiter
+
+2025-08-07 22:25:16,867 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 22:25:16,875 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 16856)
+2025-08-07 22:30:21,904 - ThreatMonitor - WARNING - Collector s'est arrêté (code: 0). Relance dans 10 secondes...
+2025-08-07 22:30:21,907 - ThreatMonitor - ERROR - ERREUR Collector:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 21018 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21059 IOC ===
+
+2025-08-07 22:30:31,908 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-07 22:30:31,914 - ThreatMonitor - INFO - Collector démarré (PID: 3800)
+2025-08-07 22:35:56,945 - ThreatMonitor - WARNING - Dashboard API s'est arrêté (code: 0). Relance dans 10 secondes...
+2025-08-07 22:35:56,948 - ThreatMonitor - ERROR - ERREUR Dashboard API:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 2 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21060 IOC ===
+
+2025-08-07 22:36:06,949 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 22:36:06,956 - ThreatMonitor - INFO - Dashboard API démarré (PID: 21276)
+2025-08-07 22:36:25,544 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-07 22:36:25,546 - ThreatMonitor - INFO - Processus 24348 terminé
+2025-08-07 22:36:25,546 - ThreatMonitor - INFO - Processus 16856 terminé
+2025-08-07 22:36:25,547 - ThreatMonitor - INFO - Processus 21276 terminé
+2025-08-07 22:37:27,775 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-07 22:37:27,781 - ThreatMonitor - INFO - Collector démarré (PID: 19556)
+2025-08-07 22:37:27,782 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-07 22:37:27,789 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 24552)
+2025-08-07 22:37:27,790 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-07 22:37:27,797 - ThreatMonitor - INFO - Dashboard API démarré (PID: 6260)
+2025-08-07 22:42:27,821 - ThreatMonitor - CRITICAL - Erreur critique: 
+2025-08-07 22:42:27,822 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-07 22:42:27,822 - ThreatMonitor - INFO - Processus 19556 terminé
+2025-08-07 22:42:27,823 - ThreatMonitor - INFO - Processus 24552 terminé
+2025-08-07 22:42:27,824 - ThreatMonitor - INFO - Processus 6260 terminé
+2025-08-08 20:32:15,294 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 20:32:15,311 - ThreatMonitor - INFO - Collector démarré (PID: 24904)
+2025-08-08 20:32:15,312 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-08 20:32:15,324 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 364)
+2025-08-08 20:32:15,324 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-08 20:32:15,345 - ThreatMonitor - INFO - Dashboard API démarré (PID: 14056)
+2025-08-08 20:39:30,385 - ThreatMonitor - CRITICAL - ERREUR CRITIQUE: 
+2025-08-08 20:39:30,389 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-08 20:39:30,391 - ThreatMonitor - INFO - Processus 24904 terminé
+2025-08-08 20:39:30,420 - ThreatMonitor - INFO - Processus 364 terminé
+2025-08-08 20:39:30,435 - ThreatMonitor - INFO - Processus 14056 terminé
+2025-08-08 21:37:40,145 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 21:37:40,151 - ThreatMonitor - INFO - Collector démarré (PID: 10612)
+2025-08-08 21:37:40,151 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-08 21:37:40,157 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 8496)
+2025-08-08 21:37:40,158 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-08 21:37:40,165 - ThreatMonitor - INFO - Dashboard API démarré (PID: 20752)
+2025-08-08 21:39:20,174 - ThreatMonitor - CRITICAL - Erreur dans la boucle de monitoring: 
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\run_all.py", line 94, in monitor_processes
+    script = next(s for s in self.scripts if s["name"] in " ".join(proc.args))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+2025-08-08 21:39:20,179 - ThreatMonitor - INFO - 
+Début de l'arrêt propre...
+2025-08-08 21:39:20,179 - ThreatMonitor - INFO - Arrêt du processus 10612...
+2025-08-08 21:39:20,179 - ThreatMonitor - INFO - Processus 10612 arrêté
+2025-08-08 21:39:20,179 - ThreatMonitor - INFO - Arrêt du processus 8496...
+2025-08-08 21:39:20,190 - ThreatMonitor - INFO - Processus 8496 arrêté
+2025-08-08 21:39:20,190 - ThreatMonitor - INFO - Arrêt du processus 20752...
+2025-08-08 21:39:20,200 - ThreatMonitor - INFO - Processus 20752 arrêté
+2025-08-08 21:39:20,200 - ThreatMonitor - INFO - Arrêt complet du système
+2025-08-08 22:32:56,302 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 22:32:56,307 - ThreatMonitor - INFO - Collector démarré (PID: 6344)
+2025-08-08 22:32:56,307 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-08 22:32:56,313 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 24512)
+2025-08-08 22:32:56,313 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-08 22:32:56,322 - ThreatMonitor - INFO - Dashboard API démarré (PID: 22328)
+2025-08-08 22:34:31,329 - ThreatMonitor - ERROR - Collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 80 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21864 IOC ===
+2025-08-08 22:34:31,330 - ThreatMonitor - INFO - Collector terminé avec code 0
+2025-08-08 22:34:31,330 - ThreatMonitor - INFO - Attente de 1705.0s avant redémarrage de Collector
+2025-08-08 23:02:56,303 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 23:02:56,306 - ThreatMonitor - INFO - Collector démarré (PID: 7916)
+2025-08-08 23:04:26,313 - ThreatMonitor - ERROR - Collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 64 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21872 IOC ===
+2025-08-08 23:04:26,314 - ThreatMonitor - INFO - Collector terminé avec code 0
+2025-08-08 23:04:26,314 - ThreatMonitor - INFO - Attente de 5.0s avant redémarrage de Collector
+2025-08-08 23:04:31,331 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 23:04:31,333 - ThreatMonitor - INFO - Collector démarré (PID: 8332)
+2025-08-08 23:06:01,342 - ThreatMonitor - ERROR - Collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21872 IOC ===
+2025-08-08 23:06:01,343 - ThreatMonitor - INFO - Collector terminé avec code 0
+2025-08-08 23:06:01,343 - ThreatMonitor - INFO - Attente de 1705.0s avant redémarrage de Collector
+2025-08-08 23:22:38,452 - ThreatMonitor - INFO - 
+Début de l'arrêt propre...
+2025-08-08 23:22:38,453 - ThreatMonitor - INFO - Arrêt du processus 24512 (GreyNoise Worker)...
+2025-08-08 23:22:38,466 - ThreatMonitor - INFO - Processus 24512 arrêté
+2025-08-08 23:22:38,467 - ThreatMonitor - INFO - Arrêt du processus 22328 (Dashboard API)...
+2025-08-08 23:22:38,477 - ThreatMonitor - INFO - Processus 22328 arrêté
+2025-08-08 23:22:38,478 - ThreatMonitor - INFO - Arrêt complet du système
+2025-08-08 23:24:12,610 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 23:24:12,616 - ThreatMonitor - INFO - Collector démarré (PID: 28104)
+2025-08-08 23:24:12,616 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-08 23:24:12,622 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 17664)
+2025-08-08 23:24:12,623 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-08 23:24:12,629 - ThreatMonitor - INFO - Dashboard API démarré (PID: 13152)
+2025-08-08 23:25:42,637 - ThreatMonitor - ERROR - Collector ERR:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 56 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:25:42,638 - ThreatMonitor - INFO - Collector terminé avec code 0 (runtime: 90.0s)
+2025-08-08 23:25:42,638 - ThreatMonitor - INFO - Attente de 1710.0s avant redémarrage de Collector
+2025-08-08 23:27:26,654 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-08 23:27:26,655 - ThreatMonitor - INFO - Arrêt de GreyNoise Worker (PID: 17664)...
+2025-08-08 23:27:26,664 - ThreatMonitor - INFO - Arrêt de Dashboard API (PID: 13152)...
+2025-08-08 23:27:26,674 - ThreatMonitor - INFO - Arrêt complet
+2025-08-08 23:27:29,550 - ThreatMonitor - INFO - Démarrage Collector...
+2025-08-08 23:27:29,555 - ThreatMonitor - INFO - Collector démarré (PID: 17832)
+2025-08-08 23:27:29,556 - ThreatMonitor - INFO - Démarrage GreyNoise Worker...
+2025-08-08 23:27:29,562 - ThreatMonitor - INFO - GreyNoise Worker démarré (PID: 29452)
+2025-08-08 23:27:29,562 - ThreatMonitor - INFO - Démarrage Dashboard API...
+2025-08-08 23:27:29,568 - ThreatMonitor - INFO - Dashboard API démarré (PID: 7476)
+2025-08-08 23:28:59,577 - ThreatMonitor - ERROR - Collector ERR:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:28:59,577 - ThreatMonitor - INFO - Collector terminé (code: 0, durée: 90.0s)
+2025-08-08 23:34:01,056 - ThreatMonitor - INFO - 
+Arrêt en cours...
+2025-08-08 23:34:01,056 - ThreatMonitor - INFO - Arrêt de GreyNoise Worker (PID: 29452)...
+2025-08-08 23:34:01,066 - ThreatMonitor - INFO - Arrêt de Dashboard API (PID: 7476)...
+2025-08-08 23:34:01,076 - ThreatMonitor - INFO - Arrêt complet
+2025-08-08 23:35:19,376 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-08 23:35:19,380 - ThreatMonitor - INFO - Service collector démarré (PID: 23952)
+2025-08-08 23:35:19,381 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-08 23:35:19,387 - ThreatMonitor - INFO - Service worker démarré (PID: 22656)
+2025-08-08 23:35:19,388 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-08 23:35:19,395 - ThreatMonitor - INFO - Service api démarré (PID: 16068)
+2025-08-08 23:36:49,406 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:36:49,406 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 90.0s)
+2025-08-08 23:36:54,407 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:36:54,407 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 95.0s)
+2025-08-08 23:36:59,409 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:36:59,409 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 100.0s)
+2025-08-08 23:37:04,410 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:04,411 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 105.0s)
+2025-08-08 23:37:09,411 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:09,411 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 110.0s)
+2025-08-08 23:37:14,412 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:14,412 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 115.0s)
+2025-08-08 23:37:19,414 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:19,414 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 120.0s)
+2025-08-08 23:37:24,415 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:24,415 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 125.0s)
+2025-08-08 23:37:29,416 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:29,416 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 130.0s)
+2025-08-08 23:37:34,417 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:34,417 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 135.0s)
+2025-08-08 23:37:39,419 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:39,420 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 140.0s)
+2025-08-08 23:37:44,421 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:44,421 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 145.0s)
+2025-08-08 23:37:49,422 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:49,422 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 150.0s)
+2025-08-08 23:37:54,423 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:54,423 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 155.0s)
+2025-08-08 23:37:59,424 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:37:59,424 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 160.0s)
+2025-08-08 23:38:04,425 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:04,426 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 165.0s)
+2025-08-08 23:38:09,427 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:09,427 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 170.1s)
+2025-08-08 23:38:14,428 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:14,428 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 175.1s)
+2025-08-08 23:38:19,429 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:19,430 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 180.1s)
+2025-08-08 23:38:24,431 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:24,431 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 185.1s)
+2025-08-08 23:38:29,432 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:29,432 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 190.1s)
+2025-08-08 23:38:34,433 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:34,433 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 195.1s)
+2025-08-08 23:38:39,434 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:39,434 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 200.1s)
+2025-08-08 23:38:44,436 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:44,436 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 205.1s)
+2025-08-08 23:38:49,437 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 0 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21880 IOC ===
+2025-08-08 23:38:49,437 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 210.1s)
+2025-08-08 23:38:53,810 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-08 23:38:53,810 - ThreatMonitor - INFO - Arrêt du service worker (PID: 22656)...
+2025-08-08 23:38:53,819 - ThreatMonitor - INFO - Arrêt du service api (PID: 16068)...
+2025-08-08 23:38:53,830 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-08 23:38:58,673 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-08 23:38:58,679 - ThreatMonitor - INFO - Service collector démarré (PID: 23900)
+2025-08-08 23:38:58,679 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-08 23:38:58,685 - ThreatMonitor - INFO - Service worker démarré (PID: 28308)
+2025-08-08 23:38:58,685 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-08 23:38:58,692 - ThreatMonitor - INFO - Service api démarré (PID: 12416)
+2025-08-08 23:40:28,702 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 46 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21898 IOC ===
+2025-08-08 23:40:28,702 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 90.0s)
+2025-08-09 00:08:58,831 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 00:08:58,834 - ThreatMonitor - INFO - Service collector démarré (PID: 20712)
+2025-08-09 00:10:28,843 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 34 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 21907 IOC ===
+2025-08-09 00:10:28,843 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 90.0s)
+2025-08-09 03:40:02,846 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 03:40:02,940 - ThreatMonitor - INFO - Service collector démarré (PID: 25408)
+2025-08-09 06:43:50,256 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 627 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22254 IOC ===
+2025-08-09 06:43:50,257 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11027.4s)
+2025-08-09 06:43:50,257 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 06:43:50,261 - ThreatMonitor - INFO - Service collector démarré (PID: 16120)
+2025-08-09 09:47:44,237 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 301 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22253 IOC ===
+2025-08-09 09:47:44,237 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11034.0s)
+2025-08-09 09:47:44,238 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 09:47:44,241 - ThreatMonitor - INFO - Service collector démarré (PID: 20344)
+2025-08-09 12:51:56,346 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 296 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22082 IOC ===
+2025-08-09 12:51:56,346 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11052.1s)
+2025-08-09 12:51:56,347 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 12:51:56,355 - ThreatMonitor - INFO - Service collector démarré (PID: 23700)
+2025-08-09 15:56:00,385 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 404 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22106 IOC ===
+2025-08-09 15:56:00,386 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11044.0s)
+2025-08-09 15:56:00,387 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 15:56:00,391 - ThreatMonitor - INFO - Service collector démarré (PID: 15172)
+2025-08-09 19:00:02,390 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 424 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22168 IOC ===
+2025-08-09 19:00:02,391 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11042.0s)
+2025-08-09 19:00:02,392 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 19:00:02,396 - ThreatMonitor - INFO - Service collector démarré (PID: 20356)
+2025-08-09 22:04:11,457 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 430 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 22203 IOC ===
+2025-08-09 22:04:11,457 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 11049.1s)
+2025-08-09 22:04:11,458 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-09 22:04:11,462 - ThreatMonitor - INFO - Service collector démarré (PID: 5864)
+2025-08-10 00:19:35,446 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-10 00:19:35,446 - ThreatMonitor - INFO - Arrêt du service collector (PID: 5864)...
+2025-08-10 00:19:35,459 - ThreatMonitor - INFO - Arrêt du service worker (PID: 28308)...
+2025-08-10 00:19:35,479 - ThreatMonitor - INFO - Arrêt du service api (PID: 12416)...
+2025-08-10 00:19:35,489 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-11 14:09:43,232 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 14:09:43,244 - ThreatMonitor - INFO - Service collector démarré (PID: 7800)
+2025-08-11 14:09:43,244 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-11 14:09:43,252 - ThreatMonitor - INFO - Service worker démarré (PID: 12144)
+2025-08-11 14:09:43,253 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:09:43,260 - ThreatMonitor - INFO - Service api démarré (PID: 5656)
+2025-08-11 14:09:48,278 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 14:09:48,283 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:09:48,284 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:09:48,285 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:09:48,292 - ThreatMonitor - INFO - Service api démarré (PID: 5908)
+2025-08-11 14:09:53,299 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:09:53,301 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:09:53,302 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:09:53,310 - ThreatMonitor - INFO - Service api démarré (PID: 2212)
+2025-08-11 14:09:58,314 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:09:58,315 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:09:58,316 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:09:58,323 - ThreatMonitor - INFO - Service api démarré (PID: 2000)
+2025-08-11 14:10:03,326 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:03,327 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:03,328 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:03,336 - ThreatMonitor - INFO - Service api démarré (PID: 13596)
+2025-08-11 14:10:08,339 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:08,341 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:08,342 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:08,349 - ThreatMonitor - INFO - Service api démarré (PID: 2400)
+2025-08-11 14:10:13,352 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:13,353 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:13,354 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:13,361 - ThreatMonitor - INFO - Service api démarré (PID: 8036)
+2025-08-11 14:10:18,365 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:18,366 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:18,367 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:18,372 - ThreatMonitor - INFO - Service api démarré (PID: 7528)
+2025-08-11 14:10:23,375 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:23,376 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:23,377 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:23,384 - ThreatMonitor - INFO - Service api démarré (PID: 12480)
+2025-08-11 14:10:28,387 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:28,388 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:28,390 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:28,397 - ThreatMonitor - INFO - Service api démarré (PID: 16568)
+2025-08-11 14:10:33,400 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:33,402 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:33,403 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:33,410 - ThreatMonitor - INFO - Service api démarré (PID: 5084)
+2025-08-11 14:10:38,412 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:38,414 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:38,415 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:38,423 - ThreatMonitor - INFO - Service api démarré (PID: 10536)
+2025-08-11 14:10:43,428 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:43,430 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:43,431 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:43,440 - ThreatMonitor - INFO - Service api démarré (PID: 17936)
+2025-08-11 14:10:48,443 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:48,444 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:48,446 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:48,453 - ThreatMonitor - INFO - Service api démarré (PID: 17848)
+2025-08-11 14:10:53,456 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:53,457 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:53,458 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:53,466 - ThreatMonitor - INFO - Service api démarré (PID: 10720)
+2025-08-11 14:10:58,470 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:10:58,471 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:10:58,472 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:10:58,479 - ThreatMonitor - INFO - Service api démarré (PID: 14668)
+2025-08-11 14:11:03,482 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:03,484 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:03,486 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:03,492 - ThreatMonitor - INFO - Service api démarré (PID: 17560)
+2025-08-11 14:11:08,495 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:08,496 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:08,497 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:08,505 - ThreatMonitor - INFO - Service api démarré (PID: 9308)
+2025-08-11 14:11:13,508 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:13,509 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:13,510 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:13,517 - ThreatMonitor - INFO - Service api démarré (PID: 11544)
+2025-08-11 14:11:18,520 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:18,521 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:18,522 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:18,530 - ThreatMonitor - INFO - Service api démarré (PID: 8576)
+2025-08-11 14:11:23,533 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:23,534 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:23,535 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:23,543 - ThreatMonitor - INFO - Service api démarré (PID: 2768)
+2025-08-11 14:11:28,546 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:28,547 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:28,548 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:28,556 - ThreatMonitor - INFO - Service api démarré (PID: 15736)
+2025-08-11 14:11:33,559 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:33,560 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:33,561 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:33,570 - ThreatMonitor - INFO - Service api démarré (PID: 10724)
+2025-08-11 14:11:38,574 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:38,577 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:38,578 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:38,586 - ThreatMonitor - INFO - Service api démarré (PID: 11844)
+2025-08-11 14:11:43,590 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:43,591 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:43,592 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:43,599 - ThreatMonitor - INFO - Service api démarré (PID: 3876)
+2025-08-11 14:11:48,601 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:48,602 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:48,603 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:48,611 - ThreatMonitor - INFO - Service api démarré (PID: 3980)
+2025-08-11 14:11:53,615 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:53,616 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:53,617 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:53,624 - ThreatMonitor - INFO - Service api démarré (PID: 11624)
+2025-08-11 14:11:58,627 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:11:58,628 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:11:58,629 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:11:58,638 - ThreatMonitor - INFO - Service api démarré (PID: 376)
+2025-08-11 14:12:03,640 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:03,641 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:03,642 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:03,649 - ThreatMonitor - INFO - Service api démarré (PID: 12256)
+2025-08-11 14:12:08,651 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:08,652 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:08,652 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:08,654 - ThreatMonitor - INFO - Service api démarré (PID: 10192)
+2025-08-11 14:12:13,658 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:13,659 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:13,660 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:13,668 - ThreatMonitor - INFO - Service api démarré (PID: 16220)
+2025-08-11 14:12:18,671 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:18,672 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:18,673 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:18,681 - ThreatMonitor - INFO - Service api démarré (PID: 10676)
+2025-08-11 14:12:23,683 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:23,684 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:23,685 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:23,693 - ThreatMonitor - INFO - Service api démarré (PID: 2672)
+2025-08-11 14:12:28,696 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:28,698 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:28,698 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:28,702 - ThreatMonitor - INFO - Service api démarré (PID: 18200)
+2025-08-11 14:12:33,707 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:33,708 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:33,709 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:33,716 - ThreatMonitor - INFO - Service api démarré (PID: 14604)
+2025-08-11 14:12:38,720 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:38,721 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:38,721 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:38,727 - ThreatMonitor - INFO - Service api démarré (PID: 13600)
+2025-08-11 14:12:43,730 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:43,731 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:43,732 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:43,741 - ThreatMonitor - INFO - Service api démarré (PID: 9616)
+2025-08-11 14:12:48,745 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:48,746 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:48,747 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:48,756 - ThreatMonitor - INFO - Service api démarré (PID: 4404)
+2025-08-11 14:12:53,760 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:53,761 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:53,762 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:53,769 - ThreatMonitor - INFO - Service api démarré (PID: 1908)
+2025-08-11 14:12:58,771 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:12:58,773 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:12:58,773 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:12:58,778 - ThreatMonitor - INFO - Service api démarré (PID: 18052)
+2025-08-11 14:13:03,782 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:13:03,782 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:13:03,783 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:13:03,790 - ThreatMonitor - INFO - Service api démarré (PID: 17064)
+2025-08-11 14:13:08,795 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:13:08,796 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:13:08,797 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:13:08,804 - ThreatMonitor - INFO - Service api démarré (PID: 14316)
+2025-08-11 14:13:13,808 - ThreatMonitor - ERROR - api error:
+Traceback (most recent call last):
+  File "C:\Users\hayfa\Desktop\nouveau\dashboard_api.py", line 8, in <module>
+    from flask_jwt_extended import (
+ModuleNotFoundError: No module named 'flask_jwt_extended'
+2025-08-11 14:13:13,810 - ThreatMonitor - INFO - Service api terminé (code: 1, durée: 5.0s)
+2025-08-11 14:13:13,811 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:13:13,820 - ThreatMonitor - INFO - Service api démarré (PID: 6908)
+2025-08-11 14:13:17,375 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-11 14:13:17,375 - ThreatMonitor - INFO - Arrêt du service worker (PID: 12144)...
+2025-08-11 14:13:17,405 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-11 14:40:10,198 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 14:40:10,205 - ThreatMonitor - INFO - Service collector démarré (PID: 17092)
+2025-08-11 14:40:10,205 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-11 14:40:10,213 - ThreatMonitor - INFO - Service worker démarré (PID: 5324)
+2025-08-11 14:40:10,214 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 14:40:10,221 - ThreatMonitor - INFO - Service api démarré (PID: 5504)
+2025-08-11 14:40:15,225 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 15:10:10,379 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 15:10:10,388 - ThreatMonitor - INFO - Service collector démarré (PID: 3652)
+2025-08-11 15:10:15,392 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 15:40:10,528 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 15:40:10,530 - ThreatMonitor - INFO - Service collector démarré (PID: 15060)
+2025-08-11 15:40:15,533 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 16:10:10,665 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 16:10:10,668 - ThreatMonitor - INFO - Service collector démarré (PID: 19068)
+2025-08-11 16:10:15,671 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 16:40:10,801 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 16:40:10,804 - ThreatMonitor - INFO - Service collector démarré (PID: 18100)
+2025-08-11 16:40:15,805 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 17:10:10,938 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 17:10:10,941 - ThreatMonitor - INFO - Service collector démarré (PID: 18504)
+2025-08-11 17:10:15,942 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 5.0s)
+2025-08-11 17:19:34,166 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-11 17:19:34,168 - ThreatMonitor - INFO - Arrêt du service worker (PID: 5324)...
+2025-08-11 17:19:34,208 - ThreatMonitor - INFO - Arrêt du service api (PID: 5504)...
+2025-08-11 17:19:34,224 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-11 17:19:36,053 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 17:19:36,068 - ThreatMonitor - INFO - Service collector démarré (PID: 9020)
+2025-08-11 17:19:36,068 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-11 17:19:36,080 - ThreatMonitor - INFO - Service worker démarré (PID: 14312)
+2025-08-11 17:19:36,081 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 17:19:36,094 - ThreatMonitor - INFO - Service api démarré (PID: 4056)
+2025-08-11 17:29:46,155 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+INFO:ThreatCollector:IOCs sauvegardés: 6332 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 24086 IOC ===
+2025-08-11 17:29:46,156 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 610.1s)
+2025-08-11 17:49:36,251 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 17:49:36,261 - ThreatMonitor - INFO - Service collector démarré (PID: 10164)
+2025-08-11 18:13:08,221 - ThreatMonitor - ERROR - collector error:
+INFO:ThreatCollector:=== Début de la collecte ===
+ERROR:ThreatCollector:Erreur OTX: 403 Client Error: Forbidden for url: https://otx.alienvault.com/api/v1/pulses/subscribed?limit=20
+INFO:ThreatCollector:IOCs sauvegardés: 88 nouveaux
+INFO:ThreatCollector:=== Collecte terminée: 24091 IOC ===
+2025-08-11 18:13:08,222 - ThreatMonitor - INFO - Service collector terminé (code: 0, durée: 1412.0s)
+2025-08-11 18:16:13,384 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-11 18:16:13,385 - ThreatMonitor - INFO - Arrêt du service worker (PID: 14312)...
+2025-08-11 18:16:13,432 - ThreatMonitor - INFO - Arrêt du service api (PID: 4056)...
+2025-08-11 18:16:13,449 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-11 21:04:40,676 - ThreatMonitor - INFO - Démarrage du service collector...
+2025-08-11 21:04:40,681 - ThreatMonitor - INFO - Service collector démarré (PID: 18808)
+2025-08-11 21:04:40,681 - ThreatMonitor - INFO - Démarrage du service worker...
+2025-08-11 21:04:40,688 - ThreatMonitor - INFO - Service worker démarré (PID: 9976)
+2025-08-11 21:04:40,688 - ThreatMonitor - INFO - Démarrage du service api...
+2025-08-11 21:04:40,695 - ThreatMonitor - INFO - Service api démarré (PID: 19580)
+2025-08-12 17:47:34,239 - ThreatMonitor - INFO - 
+Arrêt des services en cours...
+2025-08-12 17:47:34,241 - ThreatMonitor - INFO - Arrêt du service collector (PID: 18808)...
+2025-08-12 17:47:34,262 - ThreatMonitor - INFO - Arrêt du service worker (PID: 9976)...
+2025-08-12 17:47:34,293 - ThreatMonitor - INFO - Arrêt du service api (PID: 19580)...
+2025-08-12 17:47:34,316 - ThreatMonitor - INFO - Tous les services ont été arrêtés
+2025-08-12 17:48:09,511 - ThreatMonitor - INFO - Démarrage collector...
+2025-08-12 17:48:09,529 - ThreatMonitor - INFO - collector démarré (PID: 8052)
+2025-08-12 17:48:09,530 - ThreatMonitor - INFO - Démarrage worker...
+2025-08-12 17:48:09,542 - ThreatMonitor - INFO - worker démarré (PID: 23436)
+2025-08-12 17:48:09,542 - ThreatMonitor - INFO - Démarrage api...
+2025-08-12 17:48:09,553 - ThreatMonitor - INFO - api démarré (PID: 20644)
+2025-08-12 17:48:09,553 - ThreatMonitor - INFO - Début du monitoring...
